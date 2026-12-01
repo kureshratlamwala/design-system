@@ -1,0 +1,45 @@
+{
+ "tag": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "tag--content--text--md",
+    "state": "rest",
+    "target": ".lds-tag",
+    "expect": {
+     "height": "1.75rem",
+     "padding-left": "0.625rem",
+     "border-top-color": "rgb(205, 213, 223)",
+     "border-top-left-radius": "0.375rem",
+     "font-size": "0.875rem",
+     "color": "rgb(54, 65, 82)"
+    }
+   },
+   {
+    "spec": "tag--content--text--sm",
+    "state": "rest",
+    "target": ".lds-tag",
+    "expect": {
+     "height": "1.5rem",
+     "font-size": "0.75rem"
+    }
+   },
+   {
+    "spec": "tag--content--text--lg",
+    "state": "rest",
+    "target": ".lds-tag",
+    "expect": {
+     "height": "2rem"
+    }
+   },
+   {
+    "spec": "tag--kinds--toggle--hover",
+    "state": "rest",
+    "target": ".lds-tag",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)"
+    }
+   }
+  ]
+ }
+}

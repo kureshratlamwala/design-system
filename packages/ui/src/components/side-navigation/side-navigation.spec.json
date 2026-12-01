@@ -1,0 +1,49 @@
+{
+ "side-navigation": {
+  "mui": "List + ListItemButton",
+  "checks": [
+   {
+    "spec": "side-navigation--variants--neutral--default",
+    "state": "rest",
+    "target": ".lds-sidenav__item.Mui-selected",
+    "expect": {
+     "background-color": "rgb(238, 242, 246)",
+     "color": "rgb(17, 25, 39)",
+     "align-items": "flex-start"
+    }
+   },
+   {
+    "spec": "side-navigation--variants--brand--default",
+    "state": "rest",
+    "target": ".lds-sidenav__item.Mui-selected",
+    "expect": {
+     "background-color": "rgb(209, 224, 255)",
+     "color": "rgb(0, 64, 193)",
+     "box-shadow": "~inset",
+     "padding-left": "0.75rem",
+     "font-size": "0.875rem"
+    }
+   },
+   {
+    "spec": "side-navigation--variants--neutral--default",
+    "state": "rest",
+    "target": ".lds-sidenav__title",
+    "expect": {
+     "font-size": "0.875rem",
+     "font-weight": "600",
+     "color": "rgb(17, 25, 39)"
+    }
+   },
+   {
+    "spec": "side-navigation--variants--brand--default",
+    "state": "rest",
+    "target": ".lds-sidenav__title",
+    "expect": {
+     "font-size": "1rem",
+     "font-weight": "600",
+     "color": "rgb(17, 25, 39)"
+    }
+   }
+  ]
+ }
+}

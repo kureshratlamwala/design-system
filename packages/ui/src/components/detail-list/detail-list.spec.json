@@ -1,0 +1,25 @@
+{
+ "detail-list": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "detail-list--variants--table--default",
+    "state": "rest",
+    "target": ".lds-dl__row + .lds-dl__row",
+    "expect": {
+     "border-top-color": "rgb(227, 232, 239)",
+     "padding-left": "1.25rem"
+    }
+   },
+   {
+    "spec": "detail-list--variants--strip--default",
+    "state": "rest",
+    "target": ".lds-dl__value",
+    "expect": {
+     "font-size": "1rem",
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "filters-panel": {
+  "mui": "Drawer",
+  "checks": [
+   {
+    "spec": "filters-panel--applied--many--default",
+    "state": "rest",
+    "target": ".MuiDrawer-paper",
+    "expect": {
+     "width": "60rem"
+    }
+   },
+   {
+    "spec": "filters-panel--applied--many--default",
+    "state": "rest",
+    "target": ".lds-fpanel__rail",
+    "expect": {
+     "width": "16.25rem",
+     "border-right-width": "1px"
+    }
+   },
+   {
+    "spec": "filters-panel--applied--many--default",
+    "state": "rest",
+    "target": ".lds-fpanel__cat.is-current",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)",
+     "color": "rgb(0, 64, 193)"
+    }
+   },
+   {
+    "spec": "filters-panel--applied--many--default",
+    "state": "rest",
+    "target": ".lds-fpanel__dot[data-on]",
+    "expect": {
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "filters-panel--applied--many--default",
+    "state": "rest",
+    "target": ".lds-fpanel__group-title",
+    "expect": {
+     "text-transform": "uppercase"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "tree-view": {
+  "mui": "MUI X RichTreeViewPro",
+  "checks": [
+   {
+    "spec": "tree-view--mode--false--default",
+    "state": "rest",
+    "target": ".MuiTreeItem-content[data-selected], .MuiTreeItem-content.Mui-selected",
+    "expect": {
+     "background-color": "rgb(209, 224, 255)",
+     "color": "rgb(0, 64, 193)"
+    }
+   }
+  ]
+ }
+}

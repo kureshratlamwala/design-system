@@ -1,0 +1,53 @@
+{
+ "timeline": {
+  "mui": "Custom (ol)",
+  "checks": [
+   {
+    "spec": "timeline--variant--rail--true",
+    "state": "rest",
+    "target": ".lds-timeline__item:nth-child(2) .lds-timeline__dot",
+    "expect": {
+     "width": "0.625rem",
+     "background-color": "rgb(180, 35, 24)"
+    }
+   },
+   {
+    "spec": "timeline--variant--rail--true",
+    "state": "rest",
+    "target": ".is-current .lds-timeline__dot",
+    "expect": {
+     "width": "0.75rem",
+     "box-shadow": "~rgb(117, 224, 167)"
+    }
+   },
+   {
+    "spec": "timeline--variant--rail--true",
+    "state": "rest",
+    "target": ".lds-timeline__title",
+    "expect": {
+     "font-size": "0.875rem",
+     "font-weight": "600",
+     "color": "rgb(17, 25, 39)"
+    }
+   },
+   {
+    "spec": "timeline--variant--rail--true",
+    "state": "rest",
+    "target": ".lds-timeline__time",
+    "expect": {
+     "font-size": "0.75rem",
+     "color": "rgb(75, 85, 101)"
+    }
+   },
+   {
+    "spec": "timeline--variant--list--false",
+    "state": "rest",
+    "target": ".lds-timeline__item + .lds-timeline__item",
+    "expect": {
+     "border-top-color": "rgb(227, 232, 239)",
+     "border-top-width": "1px"
+    }
+   }
+  ]
+ }
+}

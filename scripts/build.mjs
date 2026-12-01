@@ -13,6 +13,9 @@ const gen = 'apps/docs/src/generated';
 fs.mkdirSync(gen, { recursive: true });
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
+// 0. generated indexes (theme styles, docs, specs) from the component folders
+await import('./gen-index.mjs');
+
 // 1. tokens
 await build({ entryPoints: ['packages/tokens/src/tokens.ts'], bundle: true, platform: 'node', format: 'esm', outfile: 'scripts/.tokens.mjs', logLevel: 'error' });
 const tok = await import('./.tokens.mjs?' + Date.now());
@@ -26,7 +29,7 @@ fs.writeFileSync('packages/tokens/dist/figma-variables.json', JSON.stringify(fig
 // 2. guards: rem only (1px hairlines allowed) in CSS; no raw colours outside tokens
 {
   const offenders = [];
-  const srcFiles = [...walk('packages/ui/src'), ...walk('packages/theme/src')].filter(f => /\.(css|tsx?)$/.test(f) && !f.endsWith('icons.generated.ts'));
+  const srcFiles = [...walk('packages/ui/src'), ...walk('packages/theme/src')].filter(f => /\.(css|tsx?)$/.test(f) && !f.endsWith('icons.generated.ts') && !f.endsWith('.docs.tsx'));
   for (const f of srcFiles) {
     const src = fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
     if (f.endsWith('.css')) for (const m of src.matchAll(/(?<![\w.#-])(\d*\.?\d+)px\b/g)) if (!['1', '0.5'].includes(m[1])) offenders.push(`${f}: ${m[0]} (use rem)`);

@@ -16,8 +16,9 @@ for (const m of tokSrc.matchAll(/'((?:space|radius|size|border|font|motion)\.[a-
 // Deliberate one-offs: geometry that is part of a single component's drawing, not a design decision.
 const ALLOW = [/^0(\.0+)?(rem|em|%)?$/, /^100%$/, /^-?50%$/, /^-?0\.02em$/, /^1em$/];
 
-const files = [path.join(root, 'packages/theme/src/createLumberTheme.ts')];
-const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.tsx$/.test(f)) files.push(p); } };
+const files = [];
+const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.tsx?$/.test(f) && !/\.(generated|docs)\.tsx?$|icons\.generated/.test(f)) files.push(p); } };
+walk(path.join(root, 'packages/theme/src'));
 walk(path.join(root, 'packages/ui/src/components'));
 
 const findings = [];

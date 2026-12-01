@@ -1,0 +1,98 @@
+{
+ "accordion": {
+  "mui": "Accordion",
+  "checks": [
+   {
+    "spec": "accordion--header--tinted--closed",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(255, 255, 255)",
+     "height": "3rem",
+     "padding-left": "1rem"
+    }
+   },
+   {
+    "spec": "accordion--header--tinted--closed-hover",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(227, 232, 239)"
+    }
+   },
+   {
+    "spec": "accordion--header--tinted--open",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(238, 242, 246)"
+    }
+   },
+   {
+    "spec": "accordion--header--tinted--open-hover",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(227, 232, 239)"
+    }
+   },
+   {
+    "spec": "accordion--header--tinted--focus",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "outline-color": "rgb(41, 112, 255)",
+     "outline-width": "2px"
+    }
+   },
+   {
+    "spec": "accordion--header--plain--closed",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(255, 255, 255)"
+    }
+   },
+   {
+    "spec": "accordion--header--plain--closed-hover",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)"
+    }
+   },
+   {
+    "spec": "accordion--header--plain--open",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(255, 255, 255)"
+    }
+   },
+   {
+    "spec": "accordion--header--plain--open-hover",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)"
+    }
+   },
+   {
+    "spec": "accordion--appearance--cards--closed",
+    "state": "rest",
+    "target": ".MuiAccordion-root",
+    "expect": {
+     "border-radius": "0.75rem"
+    }
+   },
+   {
+    "spec": "accordion--appearance--cards--closed",
+    "state": "rest",
+    "target": ".MuiAccordion-root:first-child .MuiAccordionSummary-root",
+    "expect": {
+     "height": "4rem"
+    }
+   }
+  ]
+ }
+}

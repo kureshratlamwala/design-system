@@ -1,0 +1,25 @@
+{
+ "simple-table": {
+  "mui": "Table",
+  "checks": [
+   {
+    "spec": "simple-table--size--md--default",
+    "state": "rest",
+    "target": ".MuiTableHead-root .MuiTableCell-root",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "simple-table--size--md--default",
+    "state": "rest",
+    "target": ".MuiTableFooter-root .MuiTableCell-root",
+    "expect": {
+     "background-color": "rgb(227, 232, 239)",
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "wizard": {
+  "mui": "Stepper + Buttons",
+  "checks": [
+   {
+    "spec": "wizard--step--2--default",
+    "state": "rest",
+    "target": ".lds-wizard__foot",
+    "expect": {
+     "border-top-color": "rgb(227, 232, 239)",
+     "padding-top": "1rem"
+    }
+   },
+   {
+    "spec": "wizard--step--2--default",
+    "state": "rest",
+    "target": ".lds-stepdots span.is-current",
+    "expect": {
+     "width": "0.375rem",
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "wizard--step--2--default",
+    "state": "rest",
+    "target": ".lds-stepdots span:last-child",
+    "expect": {
+     "background-color": "rgb(205, 213, 223)"
+    }
+   }
+  ]
+ }
+}

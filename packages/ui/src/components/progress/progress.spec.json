@@ -1,0 +1,24 @@
+{
+ "progress-bar": {
+  "mui": "LinearProgress",
+  "checks": [
+   {
+    "spec": "progress-bar--tone--primary--40",
+    "state": "rest",
+    "target": ".MuiLinearProgress-root",
+    "expect": {
+     "height": "0.5rem",
+     "background-color": "rgb(238, 242, 246)"
+    }
+   },
+   {
+    "spec": "progress-bar--tone--primary--40",
+    "state": "rest",
+    "target": ".MuiLinearProgress-bar",
+    "expect": {
+     "background-color": "rgb(41, 112, 255)"
+    }
+   }
+  ]
+ }
+}

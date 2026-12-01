@@ -1,0 +1,46 @@
+{
+  "name": "@lumberfi/ui",
+  "version": "2.0.0-alpha.1",
+  "description": "Lumber UI components on MUI 9 and MUI X 9 Premium.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@lumberfi/theme": "2.0.0-alpha.1",
+    "@lumberfi/tokens": "2.0.0-alpha.1",
+    "@base-ui/react": "^1.9.0",
+    "dayjs": "^1.11.13",
+    "stylis": "^4.2.0",
+    "@emotion/cache": "^11.14.0"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@mui/material": "^9.6.0",
+    "@mui/system": "^9.6.0",
+    "@emotion/react": "^11.13.0",
+    "@emotion/styled": "^11.13.0",
+    "@mui/x-data-grid-premium": "^9.0.0",
+    "@mui/x-date-pickers-pro": "^9.0.0",
+    "@mui/x-charts-premium": "^9.18.1",
+    "@mui/x-tree-view-pro": "^9.18.0",
+    "@mui/x-license": "^9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lumberfi/design-system.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "split-button": {
+  "mui": "ButtonGroup + Button + Menu",
+  "checks": [
+   {
+    "spec": "split-button--states--primary--default",
+    "state": "rest",
+    "target": ".MuiButton-root",
+    "expect": {
+     "height": "2.5rem",
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "split-button--states--primary--default",
+    "state": "rest",
+    "target": ".MuiButtonGroup-firstButton",
+    "expect": {
+     "border-right-color": "rgb(209, 224, 255)"
+    }
+   },
+   {
+    "spec": "split-button--size--xs",
+    "state": "rest",
+    "target": ".MuiButtonGroup-lastButton",
+    "expect": {
+     "width": "1.75rem",
+     "height": "2rem"
+    }
+   },
+   {
+    "spec": "split-button--size--md",
+    "state": "rest",
+    "target": ".MuiButtonGroup-lastButton",
+    "expect": {
+     "width": "2.5rem"
+    }
+   }
+  ]
+ }
+}

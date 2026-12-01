@@ -1,0 +1,23 @@
+{
+ "list": {
+  "mui": "List",
+  "checks": [
+   {
+    "spec": "list--content--people--",
+    "state": "rest",
+    "target": ".lds-list__btn",
+    "expect": {
+     "min-height": "3.5rem"
+    }
+   },
+   {
+    "spec": "list--content--people--multiple",
+    "state": "rest",
+    "target": ".lds-list__btn.is-selected",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)"
+    }
+   }
+  ]
+ }
+}

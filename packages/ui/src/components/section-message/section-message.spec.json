@@ -1,0 +1,45 @@
+{
+ "section-message": {
+  "mui": "Alert",
+  "checks": [
+   {
+    "spec": "section-message--appearance--information--false",
+    "state": "rest",
+    "target": ".MuiAlert-root",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)",
+     "border-top-color": "rgb(178, 204, 255)",
+     "color": "rgb(0, 64, 193)",
+     "border-top-left-radius": "0.75rem",
+     "padding-left": "1rem"
+    }
+   },
+   {
+    "spec": "section-message--appearance--error--false",
+    "state": "rest",
+    "target": ".MuiAlert-root",
+    "expect": {
+     "background-color": "rgb(254, 243, 242)",
+     "color": "rgb(180, 35, 24)"
+    }
+   },
+   {
+    "spec": "section-message--appearance--success--false",
+    "state": "rest",
+    "target": ".MuiAlert-root",
+    "expect": {
+     "background-color": "rgb(236, 253, 243)",
+     "color": "rgb(6, 118, 71)"
+    }
+   },
+   {
+    "spec": "section-message--appearance--neutral--false",
+    "state": "rest",
+    "target": ".MuiAlert-root",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)"
+    }
+   }
+  ]
+ }
+}

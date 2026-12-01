@@ -1,0 +1,42 @@
+{
+ "segmented-progress": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "segmented-progress--data--hours--true",
+    "state": "rest",
+    "target": ".lds-segbar__track",
+    "expect": {
+     "height": "0.5rem",
+     "border-radius": "0.25rem",
+     "background-color": "rgb(238, 242, 246)"
+    }
+   },
+   {
+    "spec": "segmented-progress--data--hours--true",
+    "state": "rest",
+    "target": ".lds-segbar__seg[data-lds-color=orange]",
+    "expect": {
+     "background-color": "rgb(247, 144, 9)"
+    }
+   },
+   {
+    "spec": "segmented-progress--data--hours--true",
+    "state": "rest",
+    "target": ".lds-segbar__seg[data-lds-color=teal]",
+    "expect": {
+     "background-color": "rgb(21, 183, 158)"
+    }
+   },
+   {
+    "spec": "segmented-progress--data--hours--true",
+    "state": "rest",
+    "target": ".lds-segbar__value",
+    "expect": {
+     "font-weight": "600",
+     "color": "rgb(17, 25, 39)"
+    }
+   }
+  ]
+ }
+}

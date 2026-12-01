@@ -1,0 +1,67 @@
+{
+ "side-panel": {
+  "mui": "Drawer",
+  "checks": [
+   {
+    "spec": "side-panel--sizes--sm--default",
+    "state": "rest",
+    "target": ".MuiDrawer-paper",
+    "expect": {
+     "width": "30rem",
+     "background-color": "rgb(255, 255, 255)"
+    }
+   },
+   {
+    "spec": "side-panel--sizes--md--default",
+    "state": "rest",
+    "target": ".MuiDrawer-paper",
+    "expect": {
+     "width": "60rem"
+    }
+   },
+   {
+    "spec": "side-panel--sizes--md--default",
+    "state": "rest",
+    "target": ".lds-overlay",
+    "expect": {
+     "background-color": "rgba(17, 25, 39, 0.3)"
+    }
+   },
+   {
+    "spec": "side-panel--sizes--md--default",
+    "state": "rest",
+    "target": ".lds-panel__title",
+    "expect": {
+     "font-size": "1.5rem",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "side-panel--sizes--lg--default",
+    "state": "rest",
+    "target": ".MuiDrawer-paper",
+    "expect": {
+     "width": "90rem"
+    }
+   },
+   {
+    "spec": "side-panel--sizes--md--default",
+    "state": "rest",
+    "target": ".lds-psection",
+    "expect": {
+     "border-top-left-radius": "1rem",
+     "background-color": "rgb(255, 255, 255)",
+     "padding-top": "1.25rem"
+    }
+   },
+   {
+    "spec": "side-panel--sizes--md--default",
+    "state": "rest",
+    "target": ".lds-psection__title",
+    "expect": {
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

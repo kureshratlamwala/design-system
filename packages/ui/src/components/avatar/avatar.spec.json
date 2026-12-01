@@ -1,0 +1,45 @@
+{
+ "avatar": {
+  "mui": "Avatar",
+  "checks": [
+   {
+    "spec": "avatar--size--md",
+    "state": "rest",
+    "expect": {
+     "width": "2.5rem",
+     "background-color": "rgb(239, 244, 255)",
+     "color": "rgb(0, 64, 193)",
+     "border-top-width": "0px"
+    }
+   },
+   {
+    "spec": "avatar--size--xs",
+    "state": "rest",
+    "expect": {
+     "width": "1.5rem"
+    }
+   },
+   {
+    "spec": "avatar--size--sm",
+    "state": "rest",
+    "expect": {
+     "width": "2rem"
+    }
+   },
+   {
+    "spec": "avatar--size--2xl",
+    "state": "rest",
+    "expect": {
+     "width": "4rem"
+    }
+   },
+   {
+    "spec": "avatar--content--placeholder--md",
+    "state": "rest",
+    "expect": {
+     "background-color": "rgb(238, 242, 246)"
+    }
+   }
+  ]
+ }
+}

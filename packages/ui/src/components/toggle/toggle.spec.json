@@ -1,0 +1,104 @@
+{
+ "toggle": {
+  "mui": "Switch",
+  "checks": [
+   {
+    "spec": "toggle--states--on--default",
+    "state": "rest",
+    "target": ".MuiSwitch-root",
+    "expect": {
+     "width": "2.25rem",
+     "height": "1.25rem"
+    }
+   },
+   {
+    "spec": "toggle--states--on--default",
+    "state": "rest",
+    "target": ".MuiSwitch-track",
+    "expect": {
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "toggle--states--off--default",
+    "state": "rest",
+    "target": ".MuiSwitch-track",
+    "expect": {
+     "background-color": "rgb(205, 213, 223)"
+    }
+   },
+   {
+    "spec": "toggle--states--off--hover",
+    "state": "rest",
+    "target": ".MuiSwitch-track",
+    "expect": {
+     "background-color": "rgb(154, 164, 178)"
+    }
+   },
+   {
+    "spec": "toggle--states--on--default",
+    "state": "hover",
+    "target": ".MuiSwitch-switchBase",
+    "expect": {
+     "background-color": "rgba(0, 0, 0, 0)"
+    }
+   },
+   {
+    "spec": "toggle--size--md",
+    "state": "rest",
+    "target": ".MuiSwitch-root",
+    "expect": {
+     "width": "2.75rem",
+     "height": "1.5rem"
+    }
+   },
+   {
+    "spec": "toggle--size--md",
+    "state": "rest",
+    "target": ".MuiSwitch-thumb",
+    "expect": {
+     "width": "1.25rem"
+    }
+   },
+   {
+    "spec": "toggle--states--off--default",
+    "state": "rest",
+    "geometry": {
+     "of": ".MuiSwitch-thumb",
+     "in": ".MuiSwitch-root",
+     "expect": {
+      "top": "0.125rem",
+      "bottom": "0.125rem",
+      "left": "0.125rem"
+     }
+    }
+   },
+   {
+    "spec": "toggle--states--on--default",
+    "state": "rest",
+    "geometry": {
+     "of": ".MuiSwitch-thumb",
+     "in": ".MuiSwitch-root",
+     "expect": {
+      "top": "0.125rem",
+      "bottom": "0.125rem",
+      "right": "0.125rem"
+     }
+    }
+   },
+   {
+    "spec": "toggle--size--md",
+    "state": "rest",
+    "geometry": {
+     "of": ".MuiSwitch-thumb",
+     "in": ".MuiSwitch-root",
+     "expect": {
+      "top": "0.125rem",
+      "bottom": "0.125rem",
+      "right": "0.125rem"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "data-table": {
+  "mui": "DataGridPremium",
+  "checks": [
+   {
+    "spec": "data-table--features--plain--default",
+    "state": "rest",
+    "target": ".lds-table",
+    "expect": {
+     "border-radius": "0.75rem",
+     "border-top-color": "rgb(205, 213, 223)"
+    }
+   },
+   {
+    "spec": "data-table--features--plain--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-columnHeader",
+    "expect": {
+     "height": "3.5rem",
+     "background-color": "rgb(248, 250, 252)"
+    }
+   },
+   {
+    "spec": "data-table--features--plain--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-columnHeaderTitle",
+    "expect": {
+     "font-size": "0.875rem",
+     "font-weight": "600",
+     "color": "rgb(75, 85, 101)"
+    }
+   },
+   {
+    "spec": "data-table--features--plain--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-row",
+    "expect": {
+     "height": "3.5rem",
+     "font-size": "0.875rem",
+     "color": "rgb(54, 65, 82)"
+    }
+   },
+   {
+    "spec": "data-table--features--plain--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-cell",
+    "expect": {
+     "padding-left": "0.75rem",
+     "padding-right": "0.75rem"
+    }
+   },
+   {
+    "spec": "data-table--size--compact",
+    "state": "rest",
+    "target": ".MuiDataGrid-row",
+    "expect": {
+     "height": "2.75rem"
+    }
+   },
+   {
+    "spec": "data-table--features--select--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-row.Mui-selected",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)"
+    }
+   },
+   {
+    "spec": "data-table--features--totals--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-pinnedRows--bottom .MuiDataGrid-cell",
+    "expect": {
+     "font-weight": "600",
+     "background-color": "rgb(227, 232, 239)"
+    }
+   },
+   {
+    "spec": "data-table--features--empty--default",
+    "state": "rest",
+    "target": ".lds-empty",
+    "expect": {
+     "text-align": "center"
+    }
+   },
+   {
+    "spec": "data-table--features--totals--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-footerCell",
+    "expect": {
+     "color": "rgb(17, 25, 39)",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "data-table--features--groups--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-columnHeader--filledGroup .MuiDataGrid-columnHeaderTitle",
+    "expect": {
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "data-table--features--tools--default",
+    "state": "rest",
+    "target": ".lds-tbar .lds-btn",
+    "expect": {
+     "height": "2.25rem"
+    }
+   }
+  ]
+ }
+}

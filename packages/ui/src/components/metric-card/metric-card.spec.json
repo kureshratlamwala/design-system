@@ -1,0 +1,26 @@
+{
+ "metric-card": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "metric-card--appearance--default--false",
+    "state": "rest",
+    "target": ".lds-metric",
+    "expect": {
+     "padding-left": "1.5rem",
+     "border-top-left-radius": "0.75rem",
+     "border-top-color": "rgb(227, 232, 239)"
+    }
+   },
+   {
+    "spec": "metric-card--appearance--default--false",
+    "state": "rest",
+    "target": ".lds-metric__value",
+    "expect": {
+     "font-size": "1.5rem",
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

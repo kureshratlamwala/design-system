@@ -1,0 +1,27 @@
+{
+ "chip-toggle": {
+  "mui": "ToggleButtonGroup",
+  "checks": [
+   {
+    "spec": "chip-toggle--mode--true--default",
+    "state": "rest",
+    "target": ".lds-chiptoggle__chip.Mui-selected",
+    "expect": {
+     "height": "2.5rem",
+     "border-top-color": "rgb(41, 112, 255)",
+     "background-color": "rgb(245, 248, 255)",
+     "color": "rgb(0, 64, 193)"
+    }
+   },
+   {
+    "spec": "chip-toggle--mode--true--default",
+    "state": "rest",
+    "target": ".lds-chiptoggle__chip:not(.Mui-selected)",
+    "expect": {
+     "border-top-color": "rgb(205, 213, 223)",
+     "background-color": "rgb(255, 255, 255)"
+    }
+   }
+  ]
+ }
+}

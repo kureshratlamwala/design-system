@@ -1,0 +1,26 @@
+{
+ "banner": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "banner--appearance--warning--false",
+    "state": "rest",
+    "target": ".lds-banner",
+    "expect": {
+     "border-top-color": "rgb(254, 223, 137)",
+     "background-color": "rgb(255, 255, 255)",
+     "border-top-left-radius": "0.75rem"
+    }
+   },
+   {
+    "spec": "banner--appearance--warning--false",
+    "state": "rest",
+    "target": ".lds-banner__icon",
+    "expect": {
+     "background-color": "rgb(255, 250, 235)",
+     "width": "2.5rem"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "page-header": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "page-header--sizes--large--false",
+    "state": "rest",
+    "target": ".lds-page-header__title",
+    "expect": {
+     "font-size": "1.875rem",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "page-header--sizes--medium--false",
+    "state": "rest",
+    "target": ".lds-page-header__title",
+    "expect": {
+     "font-size": "1.5rem"
+    }
+   }
+  ]
+ }
+}

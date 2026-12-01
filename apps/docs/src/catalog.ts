@@ -1,26 +1,21 @@
 /**
  * The v2 component catalogue in atomic order. Status drives the docs nav:
- * ready = built, tested and documented; planned = specified, scheduled for a later batch.
+ * ready = it has a <id>.docs.tsx model in its component folder; planned = specified, scheduled for a later batch.
+ * The list below only fixes the nav order and holds planned items. A new component needs no entry here:
+ * its docs model adds it (after the listed ones, by name) with the model's name, level and MUI base.
  */
+import { MODELS } from './models';
+const READY = new Set(MODELS.map(m => m.id));
 export type Level = 'atom' | 'molecule' | 'organism' | 'template' | 'pattern';
 export interface CatalogItem { id: string; name: string; level: Level; batch: number; mui: string; status: 'ready' | 'planned'; flow?: string; }
 
-const A = (id: string, name: string, mui: string): CatalogItem => ({ id, name, level: 'atom', batch: 2, mui, status: 'ready' });
-/** Molecules built so far (batch 3 ships in three groups). */
-const READY_MOLECULES = new Set(['field', 'text-field', 'select', 'date-picker', 'date-range-picker', 'time-picker', 'file-upload',
-  'filter-chip', 'tag', 'dropdown-menu', 'split-button', 'tabs', 'segmented-control', 'breadcrumbs', 'pagination', 'stepper',
-  'section-message', 'banner', 'inline-message', 'toast', 'empty-state', 'metric-card', 'detail-list', 'avatar-item', 'record-pager', 'change-summary', 'status-menu-button', 'period-navigator', 'segmented-progress', 'overlay', 'sparkline', 'gauge', 'number-field', 'chip-toggle', 'slider', 'list', 'simple-table', 'popover', 'date-time-picker']);
-const M = (id: string, name: string, mui: string): CatalogItem => ({ id, name, level: 'molecule', batch: 3, mui, status: READY_MOLECULES.has(id) ? 'ready' : 'planned' });
-/** Organisms built so far (batch 4 ships in three groups). */
-const READY_ORGANISMS = new Set(['top-navigation', 'side-navigation', 'run-bar', 'page-header', 'filter-bar', 'table-toolbar',
-  'data-table', 'modal', 'side-panel', 'filters-panel', 'accordion', 'card', 'form-section', 'checkbox-tile',
-  'timeline', 'calendar', 'employee-picker', 'wizard', 'notification-center', 'check-preview',
-  'bar-chart', 'line-chart', 'donut-chart', 'tree-view']);
-const O = (id: string, name: string, mui: string): CatalogItem => ({ id, name, level: 'organism', batch: 4, mui, status: READY_ORGANISMS.has(id) ? 'ready' : 'planned' });
+const A = (id: string, name: string, mui: string): CatalogItem => ({ id, name, level: 'atom', batch: 2, mui, status: READY.has(id) ? 'ready' : 'planned' });
+const M = (id: string, name: string, mui: string): CatalogItem => ({ id, name, level: 'molecule', batch: 3, mui, status: READY.has(id) ? 'ready' : 'planned' });
+const O = (id: string, name: string, mui: string): CatalogItem => ({ id, name, level: 'organism', batch: 4, mui, status: READY.has(id) ? 'ready' : 'planned' });
 const T = (id: string, name: string): CatalogItem => ({ id, name, level: 'template', batch: 5, mui: 'Box layout', status: 'planned' });
 const P = (id: string, name: string, flow: string): CatalogItem => ({ id, name, level: 'pattern', batch: 6, mui: 'Composition', status: 'planned', flow });
 
-export const CATALOG: CatalogItem[] = [
+const LISTED: CatalogItem[] = [
   A('button', 'Button', 'Button'), A('icon-button', 'Icon button', 'IconButton'), A('checkbox', 'Checkbox', 'Checkbox + FormControlLabel'),
   A('radio', 'Radio group', 'RadioGroup + Radio'), A('toggle', 'Toggle', 'Switch'), A('badge', 'Badge', 'Chip'),
   A('avatar', 'Avatar', 'Avatar, AvatarGroup'), A('link', 'Link', 'Link'), A('spinner', 'Spinner', 'CircularProgress'), A('skeleton', 'Skeleton', 'Skeleton'),
@@ -45,6 +40,13 @@ export const CATALOG: CatalogItem[] = [
   P('general-ledger', 'General ledger report', 'Reports'), P('gl-readiness', 'GL readiness', 'Reports'), P('tax-center', 'Tax center', 'Reports'),
   P('union-agent', 'Union agent', 'Workflows'), P('recurring-earnings', 'Recurring earnings', 'Workflows'), P('employee-picker-flow', 'Employee selection', 'Workflows'), P('bank-accounts', 'Bank accounts', 'Workflows'),
 ];
+const LEVEL_ORDER: Level[] = ['atom', 'molecule', 'organism', 'template', 'pattern'];
+const listedIds = new Set(LISTED.map(c => c.id));
+const BATCH = { atom: 2, molecule: 3, organism: 4 } as const;
+/** Listed items, then any documented component not yet listed (sorted by name within its level). */
+export const CATALOG: CatalogItem[] = [...LISTED, ...MODELS.filter(m => !listedIds.has(m.id)).sort((a, b) => a.name.localeCompare(b.name))
+  .map(m => ({ id: m.id, name: m.name, level: m.level, batch: BATCH[m.level], mui: m.mui, status: 'ready' as const }))]
+  .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
 export const LEVELS: Array<[Level, string, string]> = [
   ['atom', 'Atoms', 'Single-purpose controls and indicators. Each wraps one MUI component or is a small custom element.'],
   ['molecule', 'Molecules', 'Small groups of atoms that work as a unit: fields, chips, tabs, messages.'],

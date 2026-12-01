@@ -1,0 +1,33 @@
+{
+ "breadcrumbs": {
+  "mui": "Breadcrumbs",
+  "checks": [
+   {
+    "spec": "breadcrumbs--states--chevron--default",
+    "state": "rest",
+    "target": "[aria-current]",
+    "expect": {
+     "color": "rgb(41, 112, 255)",
+     "font-weight": "600",
+     "font-size": "0.875rem"
+    }
+   },
+   {
+    "spec": "breadcrumbs--states--chevron--default",
+    "state": "rest",
+    "target": ".lds-crumb",
+    "expect": {
+     "color": "rgb(75, 85, 101)"
+    }
+   },
+   {
+    "spec": "breadcrumbs--states--chevron--hover",
+    "state": "rest",
+    "target": ".lds-crumb",
+    "expect": {
+     "background-color": "rgb(238, 242, 246)"
+    }
+   }
+  ]
+ }
+}

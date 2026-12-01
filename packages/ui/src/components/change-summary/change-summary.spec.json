@@ -1,0 +1,33 @@
+{
+ "change-summary": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "change-summary--variants--box--false",
+    "state": "rest",
+    "target": ".lds-change__old",
+    "expect": {
+     "text-decoration-line": "line-through",
+     "color": "rgb(75, 85, 101)"
+    }
+   },
+   {
+    "spec": "change-summary--variants--box--false",
+    "state": "rest",
+    "target": ".lds-change__new",
+    "expect": {
+     "color": "rgb(0, 64, 193)",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "change-summary--variants--box--false",
+    "state": "rest",
+    "target": ".lds-change__old-note",
+    "expect": {
+     "color": "rgb(180, 35, 24)"
+    }
+   }
+  ]
+ }
+}

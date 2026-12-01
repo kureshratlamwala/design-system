@@ -1,0 +1,16 @@
+{
+ "overlay": {
+  "mui": "Backdrop",
+  "checks": [
+   {
+    "spec": "overlay--content--none--default",
+    "state": "rest",
+    "target": ".lds-overlay",
+    "expect": {
+     "background-color": "rgba(17, 25, 39, 0.3)",
+     "position": "absolute"
+    }
+   }
+  ]
+ }
+}

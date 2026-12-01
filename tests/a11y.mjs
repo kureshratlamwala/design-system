@@ -1,20 +1,22 @@
 /** axe on every built docs page: no serious or critical violations. Usage: node tests/a11y.mjs <html> [routes…] (default: every page) */
+import { site } from './site.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 import path from 'path';
-const file = path.resolve(process.argv[2]);
+const file = process.argv[2];
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 } });
 let routes = process.argv.slice(3);
+if (!routes.length && process.env.LDS_ONLY) routes = process.env.LDS_ONLY.split(',').map(id => `c-${id}`);
 if (!routes.length) { // default: every page in the docs navigation
-  const p0 = await ctx.newPage(); await p0.goto('file://' + file + '#home'); await p0.waitForTimeout(500);
+  const p0 = await ctx.newPage(); await p0.goto(site(file) + '#home'); await p0.waitForTimeout(500);
   routes = await p0.evaluate(() => window.__LDS_ROUTES);
   await p0.close();
 }
 let bad = 0;
 for (const r of routes) {
-  const p = await ctx.newPage(); await p.goto('file://' + file + '#' + r); await p.waitForTimeout(400);
+  const p = await ctx.newPage(); await p.goto(site(file) + '#' + r); await p.waitForTimeout(400);
   const res = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   // Brand-blue #2970ff text (4.32:1) is a pending design decision: identified by the colour axe measured, reported separately.
   const BRAND = /^#2970ff$/i; const isBrand = n => (n.any || []).some(c => BRAND.test(c.data?.fgColor || '') || BRAND.test(c.data?.bgColor || ''));

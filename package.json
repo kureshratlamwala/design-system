@@ -7,8 +7,13 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "typecheck": "tsc -p .",
+    "dev": "node scripts/prebuild.mjs && vite apps/docs",
+    "gen": "node scripts/gen-index.mjs",
+    "build": "node scripts/prebuild.mjs && vite build apps/docs",
+    "preview": "vite preview apps/docs",
+    "typecheck": "node scripts/gen-index.mjs && tsc -p .",
+    "audit:tokens": "node scripts/token-audit.mjs --fail",
+    "new:component": "node scripts/new-component.mjs",
     "test": "node tests/run.mjs"
   },
   "devDependencies": {
@@ -16,8 +21,10 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@types/stylis": "^4.2.5",
+    "@vitejs/plugin-react": "^4.3.4",
     "esbuild": "^0.23.1",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vite": "^5.4.11"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

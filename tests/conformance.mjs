@@ -1,8 +1,10 @@
 /**
- * Spec conformance at 1920x1080: every check in specs/*.json against the #fixtures page.
+ * Spec conformance at 1920x1080: every check in the components' <folder>.spec.json files (merged into
+ * apps/docs/src/generated/specs.json by scripts/gen-index.mjs) against the #fixtures page.
  * Usage: node tests/conformance.mjs <absolute path to built html>
  * Checks support states rest | hover | focus (keyboard). "~x" means "contains x".
  */
+import { site } from './site.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -12,16 +14,17 @@ const file = process.argv[2];
 /** Specs store rem; the browser reports px. "2.25rem" → "36px" (base 16). */
 const remToPx = v => typeof v === 'number' ? v : v.replace(/(-?\d*\.?\d+)rem\b/g, (m, n) => `${+(+n * 16).toFixed(3)}px`);
 const geoPx = v => typeof v === 'number' ? v : parseFloat(remToPx(v));
-const specs = fs.readdirSync(new URL('../specs', import.meta.url)).filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(fs.readFileSync(new URL('../specs/' + f, import.meta.url))));
+const specs = [JSON.parse(fs.readFileSync(new URL('../apps/docs/src/generated/specs.json', import.meta.url)))];
 const b = await chromium.launch();
 let pass = 0, fail = 0, skipped = 0; const failures = [];
 // Checks at rest share one loaded fixtures page (it holds many DataGrids, so reloading per check is slow).
 // Checks that interact (hover, click, focus) get a fresh page so no state leaks between them.
 const open = async () => { const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p.goto('file://' + path.resolve(file) + '#fixtures'); await p.waitForSelector('[data-spec]'); await p.waitForTimeout(150); return p; };
+  await p.goto(site(file) + '#fixtures'); await p.waitForSelector('[data-spec]'); await p.waitForTimeout(150); return p; };
 const restPage = await open();
-for (const s of specs) for (const [comp, def] of Object.entries(s.components)) for (const c of def.checks) {
+/** LDS_ONLY=id,id (set by npm test -- --only <folder>) scopes the run to those doc ids. */
+const only = process.env.LDS_ONLY ? new Set(process.env.LDS_ONLY.split(',')) : null;
+for (const s of specs) for (const [comp, def] of Object.entries(s.components)) for (const c of (only && !only.has(comp) ? [] : def.checks)) {
   const interactive = c.state && c.state !== 'rest';
   const p = interactive ? await open() : restPage;
   const host = p.locator(`[data-spec="${c.spec}"]`);
@@ -49,13 +52,13 @@ await restPage.close();
 {
   const PROPS = ['background-color', 'color', 'border-top-color', 'outline-style', 'outline-color', 'text-decoration-line', 'box-shadow'];
   const p0 = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p0.goto('file://' + path.resolve(file) + '#fixtures'); await p0.waitForSelector('[data-spec]');
+  await p0.goto(site(file) + '#fixtures'); await p0.waitForSelector('[data-spec]');
   const equiv = await p0.evaluate(() => window.__LDS_EQUIV || []); await p0.close();
   const snap = (p, id) => p.evaluate(([id, props]) => { const host = document.querySelector(`[data-spec="${id}"]`); if (!host) return null;
     return [...host.querySelectorAll('*')].filter(e => !e.checkVisibility || e.checkVisibility()).slice(0, 40).map(e => { const cs = getComputedStyle(e); return props.map(k => cs.getPropertyValue(k)).join('|'); }); }, [id, PROPS]);
   for (const q of equiv) {
     const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-    await p.goto('file://' + path.resolve(file) + '#fixtures'); await p.waitForSelector('[data-spec]'); await p.waitForTimeout(150);
+    await p.goto(site(file) + '#fixtures'); await p.waitForSelector('[data-spec]'); await p.waitForTimeout(150);
     const forced = await snap(p, q.forced);
     // Interact with the same element that carries the forced state (e.g. the first unselected tab), in the real copy.
     const FOCUSABLE = 'button,a[href],input,textarea,[tabindex="0"],[tabindex="-1"][role]';

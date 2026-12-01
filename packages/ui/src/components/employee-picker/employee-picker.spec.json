@@ -1,0 +1,31 @@
+{
+ "employee-picker": {
+  "mui": "Dialog + DataGridPremium",
+  "checks": [
+   {
+    "spec": "employee-picker--start--false--default",
+    "state": "rest",
+    "target": ".MuiDialog-paper",
+    "expect": {
+     "width": "60rem"
+    }
+   },
+   {
+    "spec": "employee-picker--start--false--default",
+    "state": "rest",
+    "target": ".lds-picker__controls > :last-child",
+    "expect": {
+     "width": "20rem"
+    }
+   },
+   {
+    "spec": "employee-picker--start--false--default",
+    "state": "rest",
+    "target": ".MuiDataGrid-row",
+    "expect": {
+     "height": "2.75rem"
+    }
+   }
+  ]
+ }
+}

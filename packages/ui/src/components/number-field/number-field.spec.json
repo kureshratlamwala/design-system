@@ -1,0 +1,26 @@
+{
+ "number-field": {
+  "mui": "Base UI NumberField",
+  "checks": [
+   {
+    "spec": "number-field--format--currency--default",
+    "state": "rest",
+    "target": ".lds-numfield",
+    "expect": {
+     "height": "2.5rem",
+     "border-top-color": "rgb(205, 213, 223)",
+     "border-radius": "0.5rem"
+    }
+   },
+   {
+    "spec": "number-field--format--currency--default",
+    "state": "rest",
+    "target": ".lds-numfield__input",
+    "expect": {
+     "text-align": "right",
+     "font-size": "0.875rem"
+    }
+   }
+  ]
+ }
+}

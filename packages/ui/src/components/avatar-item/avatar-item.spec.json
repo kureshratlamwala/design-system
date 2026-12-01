@@ -1,0 +1,24 @@
+{
+ "avatar-item": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "avatar-item--states--true--default",
+    "state": "rest",
+    "target": ".lds-avatar-item__primary",
+    "expect": {
+     "color": "rgb(41, 112, 255)",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "avatar-item--size--sm",
+    "state": "rest",
+    "target": ".MuiAvatar-root",
+    "expect": {
+     "width": "1.5rem"
+    }
+   }
+  ]
+ }
+}

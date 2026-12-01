@@ -1,0 +1,16 @@
+{
+ "form-section": {
+  "mui": "Custom grid",
+  "checks": [
+   {
+    "spec": "form-section--layout--side--1",
+    "state": "rest",
+    "target": ".lds-form-section",
+    "expect": {
+     "max-width": "51.75rem",
+     "padding-top": "2rem"
+    }
+   }
+  ]
+ }
+}

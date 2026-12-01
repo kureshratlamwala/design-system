@@ -1,0 +1,23 @@
+{
+ "inline-message": {
+  "mui": "Custom + Popover",
+  "checks": [
+   {
+    "spec": "inline-message--states--warning--default",
+    "state": "rest",
+    "target": ".lds-inline-msg",
+    "expect": {
+     "color": "rgb(181, 71, 8)"
+    }
+   },
+   {
+    "spec": "inline-message--states--error--default",
+    "state": "rest",
+    "target": ".lds-inline-msg",
+    "expect": {
+     "color": "rgb(180, 35, 24)"
+    }
+   }
+  ]
+ }
+}

@@ -1,15 +1,16 @@
 /** axe on open popups (select menus, calendars, time list): node tests/a11y-popups.mjs <html> */
+import { site } from './site.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 import path from 'path';
-const file = path.resolve(process.argv[2]);
+const file = process.argv[2];
 const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 } }); const p = await ctx.newPage();
 const cases = [['c-status-menu-button', null, '.lds-menu-paper', '.dk-play__preview .lds-status-btn'], ['c-inline-message', null, '.lds-inline-msg__pop', '.dk-play__preview .lds-inline-msg'], ['c-dropdown-menu', 'Header', '.lds-menu-paper', '.dk-play__preview button'], ['c-split-button', null, '.lds-menu-paper', '.dk-play__preview .MuiButtonGroup-lastButton'], ['c-select', null, '.lds-menu'], ['c-select', 'Multi', '.lds-menu'], ['c-date-picker', null, '.MuiPickerPopper-root'], ['c-date-range-picker', 'Presets', '.MuiPickerPopper-root'], ['c-time-picker', null, '.MuiPickerPopper-root']];
 let bad = 0;
 for (const [route, toggle, pop, trig = '.dk-play__preview .lds-fieldbox'] of cases) {
-  await p.goto('file://' + file + '#' + route); await p.waitForTimeout(600);
+  await p.goto(site(file) + '#' + route); await p.waitForTimeout(600);
   if (toggle) await p.locator('.dk-ctl', { hasText: toggle }).locator('input').check();
   await p.locator(trig).first().click(); await p.waitForSelector(pop); await p.waitForTimeout(300);
   const res = await new AxeBuilder({ page: p }).include(pop).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

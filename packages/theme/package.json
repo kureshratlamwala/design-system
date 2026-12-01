@@ -1,0 +1,34 @@
+{
+  "name": "@lumberfi/theme",
+  "version": "2.0.0-alpha.1",
+  "description": "Lumber MUI theme: createLumberTheme() built from @lumberfi/tokens.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@lumberfi/tokens": "2.0.0-alpha.1"
+  },
+  "peerDependencies": {
+    "@mui/material": "^9.6.0",
+    "@emotion/react": "^11.13.0",
+    "@emotion/styled": "^11.13.0",
+    "react": "^18.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lumberfi/design-system.git",
+    "directory": "packages/theme"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

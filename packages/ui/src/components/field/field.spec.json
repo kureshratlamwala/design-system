@@ -1,0 +1,52 @@
+{
+ "field": {
+  "mui": "FormControl",
+  "checks": [
+   {
+    "spec": "field--messages--helper--plain",
+    "state": "rest",
+    "target": "label",
+    "expect": {
+     "font-size": "0.875rem",
+     "font-weight": "500",
+     "color": "rgb(54, 65, 82)"
+    }
+   },
+   {
+    "spec": "field--messages--helper--plain",
+    "state": "rest",
+    "target": ".lds-msg",
+    "expect": {
+     "font-size": "0.8125rem",
+     "color": "rgb(75, 85, 101)"
+    }
+   },
+   {
+    "spec": "field--messages--error--plain",
+    "state": "rest",
+    "target": ".lds-msg",
+    "expect": {
+     "color": "rgb(180, 35, 24)",
+     "font-weight": "500"
+    }
+   },
+   {
+    "spec": "field--messages--warning--plain",
+    "state": "rest",
+    "target": ".lds-msg",
+    "expect": {
+     "color": "rgb(181, 71, 8)",
+     "font-weight": "500"
+    }
+   },
+   {
+    "spec": "field--messages--helper--required",
+    "state": "rest",
+    "target": ".MuiFormLabel-asterisk",
+    "expect": {
+     "color": "rgb(217, 45, 32)"
+    }
+   }
+  ]
+ }
+}

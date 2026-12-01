@@ -1,0 +1,47 @@
+{
+ "radio": {
+  "mui": "Radio",
+  "checks": [
+   {
+    "spec": "radio--states--selected--default",
+    "state": "rest",
+    "target": ".Mui-checked .lds-rdo",
+    "expect": {
+     "width": "1rem",
+     "height": "1rem",
+     "border-top-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "radio--states--unselected--hover",
+    "state": "rest",
+    "target": ".lds-rdo",
+    "expect": {
+     "border-top-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "radio--size--md",
+    "state": "rest",
+    "target": ".lds-rdo",
+    "expect": {
+     "width": "1.25rem"
+    }
+   },
+   {
+    "spec": "radio--states--selected--default",
+    "state": "rest",
+    "geometry": {
+     "of": ".Mui-checked .lds-rdo",
+     "in": ".Mui-checked",
+     "expect": {
+      "top": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px"
+     }
+    }
+   }
+  ]
+ }
+}

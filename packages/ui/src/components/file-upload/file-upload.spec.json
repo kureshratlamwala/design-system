@@ -1,0 +1,44 @@
+{
+ "file-upload": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "file-upload--states--empty--default",
+    "state": "rest",
+    "target": ".lds-upload__zone",
+    "expect": {
+     "border-top-style": "dashed",
+     "border-top-color": "rgb(205, 213, 223)",
+     "border-top-left-radius": "0.5rem",
+     "padding-top": "1.25rem"
+    }
+   },
+   {
+    "spec": "file-upload--states--empty--hover",
+    "state": "rest",
+    "target": ".lds-upload__zone",
+    "expect": {
+     "border-top-color": "rgb(41, 112, 255)",
+     "background-color": "rgb(245, 248, 255)"
+    }
+   },
+   {
+    "spec": "file-upload--files--failed--default",
+    "state": "rest",
+    "target": ".lds-file",
+    "expect": {
+     "background-color": "rgb(254, 243, 242)",
+     "border-top-color": "rgb(253, 162, 155)"
+    }
+   },
+   {
+    "spec": "file-upload--files--uploading--default",
+    "state": "rest",
+    "target": ".MuiLinearProgress-bar",
+    "expect": {
+     "background-color": "rgb(41, 112, 255)"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "tabs": {
+  "mui": "Tabs + Tab",
+  "checks": [
+   {
+    "spec": "tabs--types--underline--default",
+    "state": "rest",
+    "target": ".MuiTab-root:not(.Mui-selected)",
+    "expect": {
+     "padding-left": "0.75rem",
+     "font-size": "0.875rem",
+     "font-weight": "600",
+     "color": "rgb(75, 85, 101)"
+    }
+   },
+   {
+    "spec": "tabs--types--underline--default",
+    "state": "rest",
+    "target": ".Mui-selected",
+    "expect": {
+     "color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "tabs--types--underline--default",
+    "state": "rest",
+    "target": ".Mui-selected::after",
+    "expect": {
+     "height": "0.125rem",
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "tabs--types--underline-filled--default",
+    "state": "rest",
+    "target": ".Mui-selected",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)"
+    }
+   },
+   {
+    "spec": "tabs--types--underline-filled--default",
+    "state": "rest",
+    "target": ".Mui-selected::after",
+    "expect": {
+     "height": "0.1875rem"
+    }
+   },
+   {
+    "spec": "tabs--types--button-brand--default",
+    "state": "rest",
+    "target": ".Mui-selected",
+    "expect": {
+     "background-color": "rgb(239, 244, 255)",
+     "color": "rgb(0, 64, 193)",
+     "border-top-left-radius": "0.375rem"
+    }
+   },
+   {
+    "spec": "tabs--size--md",
+    "state": "rest",
+    "target": ".MuiTab-root",
+    "expect": {
+     "font-size": "1rem"
+    }
+   }
+  ]
+ }
+}

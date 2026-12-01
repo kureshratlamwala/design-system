@@ -1,0 +1,25 @@
+{
+ "theme-migration": {
+  "mui": "raw MUI under LumberProvider",
+  "checks": [
+   {
+    "spec": "raw-contained",
+    "state": "rest",
+    "expect": {
+     "height": "2.5rem",
+     "background-color": "rgb(41, 112, 255)",
+     "text-transform": "none",
+     "border-top-left-radius": "0.5rem"
+    }
+   },
+   {
+    "spec": "raw-outlined-secondary",
+    "state": "rest",
+    "expect": {
+     "border-top-color": "rgb(205, 213, 223)",
+     "color": "rgb(54, 65, 82)"
+    }
+   }
+  ]
+ }
+}

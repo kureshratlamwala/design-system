@@ -1,0 +1,33 @@
+{
+ "run-bar": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "run-bar--sizes--lg--default",
+    "state": "rest",
+    "target": ".lds-subnav__inner",
+    "expect": {
+     "min-height": "4rem",
+     "padding-left": "2rem"
+    }
+   },
+   {
+    "spec": "run-bar--sizes--md--default",
+    "state": "rest",
+    "target": ".lds-subnav__inner",
+    "expect": {
+     "min-height": "3.5rem"
+    }
+   },
+   {
+    "spec": "run-bar--sizes--lg--default",
+    "state": "rest",
+    "target": ".lds-subnav",
+    "expect": {
+     "background-color": "rgb(238, 242, 246)",
+     "border-bottom-color": "rgb(205, 213, 223)"
+    }
+   }
+  ]
+ }
+}

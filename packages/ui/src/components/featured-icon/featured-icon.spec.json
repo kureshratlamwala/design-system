@@ -1,0 +1,25 @@
+{
+ "featured-icon": {
+  "mui": "custom",
+  "checks": [
+   {
+    "spec": "featured-icon--tones--brand--tile",
+    "state": "rest",
+    "target": ".lds-ficon",
+    "expect": {
+     "width": "2.75rem",
+     "border-top-left-radius": "50%"
+    }
+   },
+   {
+    "spec": "featured-icon--tones--danger--ring",
+    "state": "rest",
+    "target": ".lds-ficon",
+    "expect": {
+     "width": "1.25rem",
+     "color": "rgb(180, 35, 24)"
+    }
+   }
+  ]
+ }
+}

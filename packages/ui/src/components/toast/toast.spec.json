@@ -1,0 +1,26 @@
+{
+ "toast": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "toast--appearance--success--false",
+    "state": "rest",
+    "target": ".lds-toast",
+    "expect": {
+     "background-color": "rgb(246, 254, 249)",
+     "border-top-color": "rgb(117, 224, 167)",
+     "color": "rgb(6, 118, 71)"
+    }
+   },
+   {
+    "spec": "toast--appearance--error--false",
+    "state": "rest",
+    "target": ".lds-toast",
+    "expect": {
+     "background-color": "rgb(255, 251, 250)",
+     "color": "rgb(180, 35, 24)"
+    }
+   }
+  ]
+ }
+}

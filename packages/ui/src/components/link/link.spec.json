@@ -1,0 +1,22 @@
+{
+ "link": {
+  "mui": "Link",
+  "checks": [
+   {
+    "spec": "link--states--default--default",
+    "state": "rest",
+    "expect": {
+     "color": "rgb(41, 112, 255)",
+     "font-weight": "500"
+    }
+   },
+   {
+    "spec": "link--states--default--hover",
+    "state": "rest",
+    "expect": {
+     "text-decoration-line": "underline"
+    }
+   }
+  ]
+ }
+}

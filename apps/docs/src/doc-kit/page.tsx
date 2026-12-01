@@ -5,17 +5,15 @@ import type { DocModel } from './model';
 import { ConfigTable, Playground, SizeTable, StateMatrix } from './sections';
 import api from '../generated/api.json';
 import muiMap from '../generated/mui-map.json';
-import specs from '../../../../specs/atoms.json';
-import molSpecs from '../../../../specs/molecules.json';
-import orgSpecs from '../../../../specs/organisms.json';
+import allSpecs from '../generated/specs.json';
 
 type ApiProp = { name: string; type: string; optional: boolean; doc: string; default?: string };
 const API = api as Record<string, { doc: string; props: ApiProp[] }>;
 const MUIMAP = (muiMap as { components: Array<{ name: string; mui: string; expose: string[]; lock: string[] }> }).components;
 type Check = { spec: string; state: string; target?: string; expect?: Record<string, string>; geometry?: { of: string; in: string; expect: Record<string, number | string> } };
 type SpecFile = { components: Record<string, { checks: Check[] }> };
-/** Frozen specs for every documented component (atoms and molecules). */
-const SPECS = { ...(specs as unknown as SpecFile).components, ...(molSpecs as unknown as SpecFile).components, ...(orgSpecs as unknown as SpecFile).components };
+/** Frozen specs for every documented component, merged from the <folder>.spec.json files by scripts/gen-index.mjs. */
+const SPECS = (allSpecs as unknown as SpecFile).components;
 
 const H2 = ({ id, children, sub }: { id: string; children: React.ReactNode; sub?: React.ReactNode }) => <><h2 className="ds-h2 dk-h2" id={id}>{children}</h2>{sub && <p className="ds-p">{sub}</p>}</>;
 

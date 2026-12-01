@@ -1,0 +1,21 @@
+{
+ "tooltip": {
+  "mui": "Tooltip",
+  "checks": [
+   {
+    "spec": "tooltip--placement--top--",
+    "state": "rest",
+    "target": "body .MuiTooltip-tooltip",
+    "expect": {
+     "border-top-left-radius": "0.5rem",
+     "padding-top": "0.5rem",
+     "padding-left": "0.75rem",
+     "background-color": "rgb(32, 41, 57)",
+     "font-size": "0.75rem",
+     "max-width": "21.25rem"
+    },
+    "global": true
+   }
+  ]
+ }
+}

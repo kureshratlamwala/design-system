@@ -1,0 +1,24 @@
+{
+ "check-preview": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "check-preview--guides--false--default",
+    "state": "rest",
+    "target": ".lds-check__page",
+    "expect": {
+     "color": "rgb(214, 15, 0)"
+    }
+   },
+   {
+    "spec": "check-preview--guides--false--default",
+    "state": "rest",
+    "target": ".lds-check",
+    "expect": {
+     "width": "38.25rem",
+     "height": "15.75rem"
+    }
+   }
+  ]
+ }
+}

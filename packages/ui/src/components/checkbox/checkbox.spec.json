@@ -1,0 +1,82 @@
+{
+ "checkbox": {
+  "mui": "Checkbox",
+  "checks": [
+   {
+    "spec": "checkbox--states--unchecked--default",
+    "state": "rest",
+    "target": ".lds-cbx",
+    "expect": {
+     "width": "1rem",
+     "height": "1rem",
+     "border-top-left-radius": "0.25rem",
+     "border-top-color": "rgb(205, 213, 223)"
+    }
+   },
+   {
+    "spec": "checkbox--states--unchecked--hover",
+    "state": "rest",
+    "target": ".lds-cbx",
+    "expect": {
+     "border-top-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "checkbox--states--checked--default",
+    "state": "rest",
+    "target": ".lds-cbx",
+    "expect": {
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "checkbox--states--indeterminate--default",
+    "state": "rest",
+    "target": ".lds-cbx",
+    "expect": {
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "checkbox--states--unchecked--disabled",
+    "state": "rest",
+    "target": ".lds-cbx",
+    "expect": {
+     "background-color": "rgb(238, 242, 246)"
+    }
+   },
+   {
+    "spec": "checkbox--states--checked--focus",
+    "state": "rest",
+    "target": ".lds-cbx",
+    "expect": {
+     "outline-style": "solid",
+     "outline-width": "0.125rem"
+    }
+   },
+   {
+    "spec": "checkbox--size--md",
+    "state": "rest",
+    "target": ".lds-cbx",
+    "expect": {
+     "width": "1.25rem",
+     "border-top-left-radius": "0.375rem"
+    }
+   },
+   {
+    "spec": "checkbox--states--unchecked--default",
+    "state": "rest",
+    "geometry": {
+     "of": ".lds-cbx",
+     "in": ".MuiCheckbox-root",
+     "expect": {
+      "top": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px"
+     }
+    }
+   }
+  ]
+ }
+}

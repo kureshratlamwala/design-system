@@ -77,13 +77,54 @@ export const PHASE: Record<string, { label: string; appearance: UI.BadgeColor }>
 export function PhaseLozenge({ phase }: { phase: string }) { const p = PHASE[phase] || PHASE.beta; return <UI.Badge size="sm" color={p.appearance}>{p.label}</UI.Badge>; }
 export const StatusBadge = ({ status }: { status: string }) => <PhaseLozenge phase={status} />;
 
-export function go(route: string) { if (location.hash !== '#' + route) location.hash = route; else window.dispatchEvent(new HashChangeEvent('hashchange')); }
-
+/*
+ * Routing. Pages keep short route ids ("c-side-panel--usage", "level-atom", "foundations"); the address bar shows real paths
+ * (/components/side-panel/usage, /atoms, /foundations/tokens). Old hash links (#c-side-panel) still work: they redirect.
+ */
+const FIXED: Array<[string, string]> = [['home', '/'], ['get-started', '/get-started'], ['foundations', '/foundations/tokens'],
+  ['iconography', '/foundations/icons'], ['theme', '/foundations/mui-theme'], ['fixtures', '/fixtures']];
+/** Route id → URL path. */
+export function routeHref(route: string): string {
+  const f = FIXED.find(([r]) => r === route); if (f) return f[1];
+  if (route.startsWith('level-')) return `/${route.slice(6)}s`;
+  if (route.startsWith('c-')) { const [id, tab] = route.slice(2).split('--'); return `/components/${id}${tab ? `/${tab}` : ''}`; }
+  return `/${route}`;
+}
+/** URL path → route id. */
+export function pathRoute(pathname: string): string {
+  const p = pathname.replace(/\/+$/, '') || '/';
+  const f = FIXED.find(([, h]) => h === p); if (f) return f[0];
+  const lv = p.match(/^\/(atom|molecule|organism|template|pattern)s$/); if (lv) return `level-${lv[1]}`;
+  const c = p.match(/^\/components\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/); if (c) return `c-${c[1]}${c[2] ? `--${c[2]}` : ''}`;
+  return p.slice(1);
+}
+const ROUTE_EVENT = 'lds-route';
+export function go(route: string) {
+  const href = routeHref(route);
+  if (location.pathname !== href) history.pushState(null, '', href);
+  window.dispatchEvent(new Event(ROUTE_EVENT));
+}
+/** Old hash links (#c-side-panel, #fixtures) redirect to their path once, so bookmarks and the test suite keep working. */
+function readRoute(): string {
+  const h = location.hash.replace(/^#/, '');
+  if (h && /^(home|get-started|foundations|iconography|theme|fixtures|level-|c-)/.test(h)) { history.replaceState(null, '', routeHref(h)); }
+  return pathRoute(location.pathname);
+}
+/** The current route id; updates on navigation, back and forward. In-app links are plain <a href> paths handled here. */
 export function useHash(): string {
-  const read = () => (location.hash.replace(/^#/, '') || 'home');
-  const [h, set] = useState(read);
-  useEffect(() => { const f = () => { set(read()); document.querySelector('.ds-main')?.scrollTo({ top: 0 }); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
-  return h;
+  const [r, set] = useState(readRoute);
+  useEffect(() => {
+    const f = () => { set(readRoute()); document.querySelector('.ds-main')?.scrollTo({ top: 0 }); };
+    const click = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.('a'); if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+      if ((a.getAttribute('href') || '#').startsWith('#')) return; // in-page anchors and demo links
+      const url = new URL(a.href, location.href); if (url.origin !== location.origin) return;
+      e.preventDefault(); history.pushState(null, '', url.pathname); f();
+    };
+    window.addEventListener('popstate', f); window.addEventListener(ROUTE_EVENT, f); document.addEventListener('click', click);
+    return () => { window.removeEventListener('popstate', f); window.removeEventListener(ROUTE_EVENT, f); document.removeEventListener('click', click); };
+  }, []);
+  return r;
 }
 
 export function relTime(iso: string) { try { return UI.formatDateTime(iso); } catch { return iso; } }

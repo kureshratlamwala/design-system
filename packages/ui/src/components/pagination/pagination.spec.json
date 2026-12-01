@@ -1,0 +1,17 @@
+{
+ "pagination": {
+  "mui": "Pagination",
+  "checks": [
+   {
+    "spec": "pagination--variants--full--false",
+    "state": "rest",
+    "target": ".MuiPaginationItem-page.Mui-selected",
+    "expect": {
+     "height": "2.25rem",
+     "background-color": "rgb(238, 242, 246)",
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

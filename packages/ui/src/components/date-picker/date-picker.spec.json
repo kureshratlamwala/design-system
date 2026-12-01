@@ -1,0 +1,53 @@
+{
+ "date-picker": {
+  "mui": "MUI X DesktopDatePicker",
+  "checks": [
+   {
+    "spec": "date-picker--size--sm",
+    "state": "rest",
+    "target": ".lds-fieldbox",
+    "expect": {
+     "height": "2.25rem"
+    }
+   },
+   {
+    "spec": "date-picker--size--md",
+    "state": "rest",
+    "target": ".lds-fieldbox",
+    "expect": {
+     "height": "2.5rem"
+    }
+   },
+   {
+    "spec": "date-picker--states----focus",
+    "state": "rest",
+    "target": ".lds-fieldbox",
+    "expect": {
+     "border-top-color": "rgb(41, 112, 255)"
+    }
+   }
+  ]
+ },
+ "date-range-picker": {
+  "mui": "MUI X DesktopDateRangePicker",
+  "checks": [
+   {
+    "spec": "date-range-picker--size--lg",
+    "state": "rest",
+    "target": ".lds-fieldbox",
+    "expect": {
+     "height": "3rem"
+    }
+   },
+   {
+    "spec": "date-range-picker--states--set--default",
+    "state": "rest",
+    "target": ".lds-fieldbox__value",
+    "expect": {
+     "font-weight": "500",
+     "color": "rgb(17, 25, 39)"
+    }
+   }
+  ]
+ }
+}

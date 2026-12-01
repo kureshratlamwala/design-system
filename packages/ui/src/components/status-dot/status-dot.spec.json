@@ -1,0 +1,16 @@
+{
+ "status-dot": {
+  "mui": "custom",
+  "checks": [
+   {
+    "spec": "status-dot--tones--success--default",
+    "state": "rest",
+    "target": ".lds-sdot__dot",
+    "expect": {
+     "width": "0.5rem",
+     "background-color": "rgb(23, 178, 106)"
+    }
+   }
+  ]
+ }
+}

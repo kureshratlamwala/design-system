@@ -1,0 +1,16 @@
+{
+ "status-menu-button": {
+  "mui": "Custom + DropdownMenu",
+  "checks": [
+   {
+    "spec": "status-menu-button--states--enabled--default",
+    "state": "rest",
+    "target": ".lds-status-btn",
+    "expect": {
+     "height": "1.75rem",
+     "border-top-color": "rgb(205, 213, 223)"
+    }
+   }
+  ]
+ }
+}

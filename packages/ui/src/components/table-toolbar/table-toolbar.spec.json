@@ -1,0 +1,34 @@
+{
+ "table-toolbar": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "table-toolbar--modes--0--default",
+    "state": "rest",
+    "target": ".lds-tbar",
+    "expect": {
+     "min-height": "3.75rem",
+     "padding-left": "0.75rem",
+     "border-bottom-color": "rgb(205, 213, 223)"
+    }
+   },
+   {
+    "spec": "table-toolbar--modes--3--default",
+    "state": "rest",
+    "target": ".lds-tbar",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)"
+    }
+   },
+   {
+    "spec": "table-toolbar--modes--3--default",
+    "state": "rest",
+    "target": ".lds-bulkbar__count",
+    "expect": {
+     "color": "rgb(0, 64, 193)",
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

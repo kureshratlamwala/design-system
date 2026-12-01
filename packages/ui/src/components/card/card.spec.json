@@ -1,0 +1,33 @@
+{
+ "card": {
+  "mui": "Custom (Paper look)",
+  "checks": [
+   {
+    "spec": "card--header--default--false",
+    "state": "rest",
+    "target": ".lds-card",
+    "expect": {
+     "border-radius": "0.75rem",
+     "border-top-color": "rgb(227, 232, 239)"
+    }
+   },
+   {
+    "spec": "card--header--default--false",
+    "state": "rest",
+    "target": ".lds-card__title",
+    "expect": {
+     "font-size": "1rem",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "card--header--tinted--false",
+    "state": "rest",
+    "target": ".lds-card__head",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)"
+    }
+   }
+  ]
+ }
+}

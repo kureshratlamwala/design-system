@@ -1,0 +1,27 @@
+{
+ "empty-state": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "empty-state--appearance--boxed--false",
+    "state": "rest",
+    "target": ".lds-empty",
+    "expect": {
+     "border-top-style": "dashed",
+     "border-top-color": "rgb(205, 213, 223)",
+     "padding-top": "3.5rem"
+    }
+   },
+   {
+    "spec": "empty-state--appearance--boxed--false",
+    "state": "rest",
+    "target": ".lds-empty__title",
+    "expect": {
+     "font-size": "1rem",
+     "font-weight": "600",
+     "color": "rgb(17, 25, 39)"
+    }
+   }
+  ]
+ }
+}

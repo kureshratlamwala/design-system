@@ -1,0 +1,34 @@
+{
+ "top-navigation": {
+  "mui": "Custom header",
+  "checks": [
+   {
+    "spec": "top-navigation--states--false--default",
+    "state": "rest",
+    "target": ".lds-topnav",
+    "expect": {
+     "height": "4.5rem",
+     "background-color": "rgb(94, 94, 94)",
+     "color": "rgb(255, 255, 255)"
+    }
+   },
+   {
+    "spec": "top-navigation--states--false--default",
+    "state": "rest",
+    "target": ".lds-topnav__item",
+    "expect": {
+     "font-size": "1rem",
+     "font-weight": "600"
+    }
+   },
+   {
+    "spec": "top-navigation--states--false--hover",
+    "state": "rest",
+    "target": ".lds-topnav__item",
+    "expect": {
+     "background-color": "rgba(255, 255, 255, 0.1)"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "slider": {
+  "mui": "Slider",
+  "checks": [
+   {
+    "spec": "slider--kind--false--default",
+    "state": "rest",
+    "target": ".MuiSlider-thumb",
+    "expect": {
+     "width": "1.25rem",
+     "background-color": "rgb(255, 255, 255)",
+     "border-top-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "slider--kind--false--default",
+    "state": "rest",
+    "target": ".MuiSlider-rail",
+    "expect": {
+     "background-color": "rgb(227, 232, 239)"
+    }
+   }
+  ]
+ }
+}

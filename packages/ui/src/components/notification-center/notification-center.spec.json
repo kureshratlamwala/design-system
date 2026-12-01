@@ -1,0 +1,43 @@
+{
+ "notification-center": {
+  "mui": "Popover",
+  "checks": [
+   {
+    "spec": "notification-center--scenario--running--default",
+    "state": "rest",
+    "target": ".lds-ncenter-paper",
+    "expect": {
+     "width": "25rem",
+     "border-radius": "0.75rem"
+    }
+   },
+   {
+    "spec": "notification-center--scenario--running--default",
+    "state": "rest",
+    "target": ".lds-ncenter__shead button",
+    "expect": {
+     "font-size": "0.75rem",
+     "text-transform": "uppercase",
+     "color": "rgb(75, 85, 101)"
+    }
+   },
+   {
+    "spec": "notification-center--scenario--running--default",
+    "state": "rest",
+    "target": ".lds-notice.is-unread",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)"
+    }
+   },
+   {
+    "spec": "notification-center--scenario--running--default",
+    "state": "rest",
+    "target": ".lds-notice__title",
+    "expect": {
+     "font-size": "0.875rem",
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

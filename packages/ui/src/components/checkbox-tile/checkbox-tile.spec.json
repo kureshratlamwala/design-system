@@ -1,0 +1,61 @@
+{
+ "checkbox-tile": {
+  "mui": "ButtonBase + Checkbox/Radio",
+  "checks": [
+   {
+    "spec": "checkbox-tile--states--false--default",
+    "state": "rest",
+    "target": ".lds-tile",
+    "expect": {
+     "border-color": "rgb(205, 213, 223)",
+     "border-radius": "0.75rem",
+     "padding-left": "1rem",
+     "background-color": "rgb(255, 255, 255)"
+    }
+   },
+   {
+    "spec": "checkbox-tile--states--false--hover",
+    "state": "rest",
+    "target": ".lds-tile",
+    "expect": {
+     "border-color": "rgb(154, 164, 178)"
+    }
+   },
+   {
+    "spec": "checkbox-tile--states--true--default",
+    "state": "rest",
+    "target": ".lds-tile",
+    "expect": {
+     "border-color": "rgb(41, 112, 255)",
+     "background-color": "rgb(245, 248, 255)"
+    }
+   },
+   {
+    "spec": "checkbox-tile--states--false--focus",
+    "state": "rest",
+    "target": ".lds-tile",
+    "expect": {
+     "outline-color": "rgb(41, 112, 255)",
+     "outline-width": "2px"
+    }
+   },
+   {
+    "spec": "checkbox-tile--states--false--disabled",
+    "state": "rest",
+    "target": ".lds-tile",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)",
+     "cursor": "not-allowed"
+    }
+   },
+   {
+    "spec": "checkbox-tile--states--false--default",
+    "state": "rest",
+    "target": ".lds-tile > .MuiCheckbox-root:first-child",
+    "expect": {
+     "padding-top": "0px"
+    }
+   }
+  ]
+ }
+}

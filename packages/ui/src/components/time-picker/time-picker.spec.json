@@ -1,0 +1,23 @@
+{
+ "time-picker": {
+  "mui": "MUI X DesktopTimePicker",
+  "checks": [
+   {
+    "spec": "time-picker--size--md",
+    "state": "rest",
+    "target": ".lds-fieldbox",
+    "expect": {
+     "height": "2.5rem"
+    }
+   },
+   {
+    "spec": "time-picker--size--sm",
+    "state": "rest",
+    "target": ".lds-fieldbox",
+    "expect": {
+     "height": "2.25rem"
+    }
+   }
+  ]
+ }
+}

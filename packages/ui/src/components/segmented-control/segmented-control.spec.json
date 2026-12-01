@@ -1,0 +1,61 @@
+{
+ "segmented-control": {
+  "mui": "ToggleButtonGroup",
+  "checks": [
+   {
+    "spec": "segmented-control--variants--neutral--default",
+    "state": "rest",
+    "target": ".MuiToggleButtonGroup-root",
+    "expect": {
+     "height": "2.25rem",
+     "background-color": "rgb(238, 242, 246)",
+     "padding-left": "0.25rem"
+    }
+   },
+   {
+    "spec": "segmented-control--variants--neutral--default",
+    "state": "rest",
+    "target": ".Mui-selected",
+    "expect": {
+     "background-color": "rgb(255, 255, 255)",
+     "color": "rgb(54, 65, 82)"
+    }
+   },
+   {
+    "spec": "segmented-control--variants--bordered--default",
+    "state": "rest",
+    "target": ".Mui-selected",
+    "expect": {
+     "background-color": "rgb(245, 248, 255)",
+     "color": "rgb(0, 64, 193)"
+    }
+   },
+   {
+    "spec": "segmented-control--variants--bordered--default",
+    "state": "rest",
+    "target": ".MuiToggleButtonGroup-root",
+    "expect": {
+     "height": "2.25rem",
+     "border-top-color": "rgb(205, 213, 223)"
+    }
+   },
+   {
+    "spec": "segmented-control--variants--dark--default",
+    "state": "rest",
+    "target": ".Mui-selected",
+    "expect": {
+     "background-color": "rgb(17, 25, 39)",
+     "color": "rgb(255, 255, 255)"
+    }
+   },
+   {
+    "spec": "segmented-control--size--md",
+    "state": "rest",
+    "target": ".MuiToggleButtonGroup-root",
+    "expect": {
+     "height": "2.5rem"
+    }
+   }
+  ]
+ }
+}

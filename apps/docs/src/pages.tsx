@@ -15,7 +15,7 @@ import { CodeBlock, CopyChip, go, useCopy, highlight } from './shared';
 import { SpecInspector, useSpecsFor } from './spec';
 import { snippet } from './registry/jsx';
 import api from './generated/api.json';
-import specs from '../../../specs/atoms.json';
+import specs from './generated/specs.json';
 import muiMap from './generated/mui-map.json';
 
 type ApiProp = { name: string; type: string; optional: boolean; doc: string; default?: string };
@@ -49,9 +49,9 @@ export function Home() {
     </Callout>
     <h2 className="ds-h2">Layers</h2>
     <div className="ds-tiles">
-      <a className="ds-tile" href="#foundations"><span className="ds-tile__name">Foundations</span><span className="ds-tile__desc">Tokens, colour, type, spacing, elevation, radius, the MUI theme.</span></a>
+      <a className="ds-tile" href="/foundations/tokens"><span className="ds-tile__name">Foundations</span><span className="ds-tile__desc">Tokens, colour, type, spacing, elevation, radius, the MUI theme.</span></a>
       {LEVELS.map(([lv, name, d]) => { const n = CATALOG.filter(c => c.level === lv); const r = n.filter(c => c.status === 'ready').length;
-        return <a key={lv} className="ds-tile" href={`#level-${lv}`}><span className="ds-tile__name">{name}<UI.Badge size="sm" color={r === n.length ? 'success' : r ? 'information' : 'neutral'}>{r ? `${r} of ${n.length} ready` : `${n.length} planned`}</UI.Badge></span><span className="ds-tile__desc">{d}</span></a>; })}
+        return <a key={lv} className="ds-tile" href={`/${lv}s`}><span className="ds-tile__name">{name}<UI.Badge size="sm" color={r === n.length ? 'success' : r ? 'information' : 'neutral'}>{r ? `${r} of ${n.length} ready` : `${n.length} planned`}</UI.Badge></span><span className="ds-tile__desc">{d}</span></a>; })}
     </div>
     <h2 className="ds-h2">Why v2</h2>
     <ul className="ds-ul">
@@ -77,7 +77,7 @@ export function GetStarted() {
     <CodeBlock label="PayrollActions.tsx" code={`import { ButtonGroup, Button } from '@lumberfi/ui';\n\nexport function PayrollActions() {\n  return (\n    <ButtonGroup>\n      <Button hierarchy="secondary-gray">Save Draft</Button>\n      <Button>Submit Payroll</Button>\n    </ButtonGroup>\n  );\n}`} />
     <Callout tone="warning" title="Rules">Never import from @mui/* in product code, never pass sx or styled() with colours or sizes, and never create a component that exists here. If nothing fits, request a component: it is specified, built and published here first.</Callout>
     <h2 className="ds-h2">Migrating existing MUI screens</h2>
-    <p className="ds-p">Installing LumberProvider restyles the MUI components already in the product: contained buttons become Lumber primary, outlined secondary buttons become Lumber secondary, and checkboxes, switches and tooltips take the Lumber look. Replace them with @lumberfi/ui imports screen by screen. See <a href="#theme">MUI theme</a>.</p>
+    <p className="ds-p">Installing LumberProvider restyles the MUI components already in the product: contained buttons become Lumber primary, outlined secondary buttons become Lumber secondary, and checkboxes, switches and tooltips take the Lumber look. Replace them with @lumberfi/ui imports screen by screen. See <a href="/foundations/mui-theme">MUI theme</a>.</p>
   </>;
 }
 
@@ -182,7 +182,7 @@ export function LevelPage({ level }: { level: Level }) {
   const items = CATALOG.filter(c => c.level === level);
   const flows = Array.from(new Set(items.map(i => i.flow).filter(Boolean))) as string[];
   const tiles = (list: typeof items) => <div className="ds-tiles">{list.map(c => (
-    <a key={c.id} href={`#c-${c.id}`} className="ds-tile">
+    <a key={c.id} href={`/components/${c.id}`} className="ds-tile">
       <span className="ds-tile__name">{c.name}<UI.Badge size="sm" color={c.status === 'ready' ? 'success' : 'neutral'}>{c.status === 'ready' ? 'Ready' : `Batch ${c.batch}`}</UI.Badge></span>
       <span className="ds-tile__desc">{modelById(c.id)?.description || byId(c.id)?.description || `MUI: ${c.mui}`}</span>
     </a>))}</div>;

@@ -1,0 +1,50 @@
+{
+ "gauge": {
+  "mui": "MUI X Gauge",
+  "checks": [
+   {
+    "spec": "gauge--level--86--default",
+    "state": "rest",
+    "target": ".MuiGauge-valueArc",
+    "expect": {
+     "fill": "rgb(247, 144, 9)"
+    }
+   },
+   {
+    "spec": "gauge--level--100--default",
+    "state": "rest",
+    "target": ".MuiGauge-valueArc",
+    "expect": {
+     "fill": "rgb(217, 45, 32)"
+    }
+   }
+  ]
+ },
+ "bar-chart": {
+  "mui": "MUI X BarChart",
+  "checks": [
+   {
+    "spec": "bar-chart--data--single--default",
+    "state": "rest",
+    "target": ".MuiBarElement-root, rect[fill]",
+    "expect": {
+     "fill": "rgb(41, 112, 255)"
+    }
+   }
+  ]
+ },
+ "donut-chart": {
+  "mui": "MUI X PieChart",
+  "checks": [
+   {
+    "spec": "donut-chart--legend--true--default",
+    "state": "rest",
+    "target": ".lds-donut__value",
+    "expect": {
+     "font-size": "1.5rem",
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}

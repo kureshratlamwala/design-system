@@ -4,17 +4,19 @@
  * Allowed: hairlines (≤ 1px) and the coordinates popups use to sit next to their trigger (measured at runtime, not design values).
  * Usage: node tests/units.mjs <built html>
  */
+import { site } from './site.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 import path from 'path';
-const file = path.resolve(process.argv[2]);
+const file = process.argv[2];
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-await p.goto('file://' + file + '#home'); await p.waitForTimeout(500);
-const routes = ['fixtures', ...(await p.evaluate(() => window.__LDS_ROUTES))];
+await p.goto(site(file) + '#home'); await p.waitForTimeout(500);
+const only = process.env.LDS_ONLY ? process.env.LDS_ONLY.split(',').map(id => `c-${id}`) : null;
+const routes = only ? ['fixtures', ...only] : ['fixtures', ...(await p.evaluate(() => window.__LDS_ROUTES))];
 const found = new Map(); let gridGeom = 0;
 for (const r of [...new Set(routes)]) {
-  await p.goto('file://' + file + '#' + r); await p.waitForTimeout(500);
+  await p.goto(site(file) + '#' + r); await p.waitForTimeout(500);
   const t = p.locator('.dk-play__preview .lds-fieldbox').first();
   if (await t.count()) { await t.click(); await p.waitForTimeout(350); }
   const hits = await p.evaluate(() => {

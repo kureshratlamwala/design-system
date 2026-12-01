@@ -1,0 +1,34 @@
+{
+ "stepper": {
+  "mui": "Stepper",
+  "checks": [
+   {
+    "spec": "stepper--progress--1--horizontal",
+    "state": "rest",
+    "target": ".lds-step__dot.is-done",
+    "expect": {
+     "width": "1.5rem",
+     "background-color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "stepper--progress--1--horizontal",
+    "state": "rest",
+    "target": ".lds-step__dot.is-current",
+    "expect": {
+     "border-top-color": "rgb(41, 112, 255)",
+     "color": "rgb(41, 112, 255)"
+    }
+   },
+   {
+    "spec": "stepper--progress--1--horizontal",
+    "state": "rest",
+    "target": ".MuiStepConnector-line",
+    "expect": {
+     "border-top-color": "rgb(41, 112, 255)",
+     "border-top-width": "0.125rem"
+    }
+   }
+  ]
+ }
+}

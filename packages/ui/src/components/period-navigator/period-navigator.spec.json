@@ -1,0 +1,35 @@
+{
+ "period-navigator": {
+  "mui": "IconButton group",
+  "checks": [
+   {
+    "spec": "period-navigator--size--md--middle",
+    "state": "rest",
+    "target": ".lds-period",
+    "expect": {
+     "height": "2.5rem",
+     "border-top-color": "rgb(205, 213, 223)",
+     "border-radius": "0.5rem"
+    }
+   },
+   {
+    "spec": "period-navigator--size--sm--middle",
+    "state": "rest",
+    "target": ".lds-period",
+    "expect": {
+     "height": "2.25rem"
+    }
+   },
+   {
+    "spec": "period-navigator--size--md--middle",
+    "state": "rest",
+    "target": ".lds-period__label",
+    "expect": {
+     "font-size": "0.875rem",
+     "font-weight": "500",
+     "color": "rgb(17, 25, 39)"
+    }
+   }
+  ]
+ }
+}

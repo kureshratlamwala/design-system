@@ -1,0 +1,43 @@
+{
+ "filter-chip": {
+  "mui": "Custom",
+  "checks": [
+   {
+    "spec": "filter-chip--states--false--default",
+    "state": "rest",
+    "target": ".lds-fchip",
+    "expect": {
+     "height": "2.25rem",
+     "color": "rgb(41, 112, 255)",
+     "border-top-left-radius": "0.5rem",
+     "font-size": "0.875rem"
+    }
+   },
+   {
+    "spec": "filter-chip--states--true--default",
+    "state": "rest",
+    "target": ".lds-fchip",
+    "expect": {
+     "background-color": "rgb(239, 244, 255)",
+     "border-top-color": "rgb(209, 224, 255)"
+    }
+   },
+   {
+    "spec": "filter-chip--states--false--hover",
+    "state": "rest",
+    "target": ".lds-fchip",
+    "expect": {
+     "background-color": "rgb(248, 250, 252)"
+    }
+   },
+   {
+    "spec": "filter-chip--states--true--default",
+    "state": "rest",
+    "target": ".lds-fchip__label",
+    "expect": {
+     "font-weight": "600"
+    }
+   }
+  ]
+ }
+}
