@@ -56,7 +56,7 @@ await restPage.close();
   const equiv = await p0.evaluate(() => window.__LDS_EQUIV || []); await p0.close();
   const snap = (p, id) => p.evaluate(([id, props]) => { const host = document.querySelector(`[data-spec="${id}"]`); if (!host) return null;
     return [...host.querySelectorAll('*')].filter(e => !e.checkVisibility || e.checkVisibility()).slice(0, 40).map(e => { const cs = getComputedStyle(e); return props.map(k => cs.getPropertyValue(k)).join('|'); }); }, [id, PROPS]);
-  for (const q of equiv) {
+  for (const q of equiv.filter(q => !only || only.has(q.forced.split('--')[0]))) {
     const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
     await p.goto(site(file) + '#fixtures'); await p.waitForSelector('[data-spec]'); await p.waitForTimeout(150);
     const forced = await snap(p, q.forced);

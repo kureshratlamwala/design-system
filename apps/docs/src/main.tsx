@@ -3,12 +3,12 @@ import { createRoot } from 'react-dom/client';
 import * as UI from '../../../packages/ui/src';
 import { CATALOG, LEVELS } from './catalog';
 import { go, useHash, routeHref } from './shared';
-import { Home, GetStarted, Foundations, ThemePage, LevelPage, ComponentPage, Iconography } from './pages';
+import { Home, GetStarted, Foundations, ThemePage, LevelPage, ComponentPage, Iconography, WhatsNew } from './pages';
 import { Fixtures } from './fixtures';
 import './docs.css';
 
 /** Every built docs page, for the test suite (collapsed nav sections don't render their links). */
-(window as unknown as { __LDS_ROUTES: string[] }).__LDS_ROUTES = ['home', 'get-started', 'foundations', 'iconography', 'theme',
+(window as unknown as { __LDS_ROUTES: string[] }).__LDS_ROUTES = ['home', 'get-started', 'whats-new', 'foundations', 'iconography', 'theme',
   ...LEVELS.map(([lv]) => `level-${lv}`), ...CATALOG.filter(c => c.status === 'ready').map(c => `c-${c.id}`)];
 
 declare const __LOGO__: string;
@@ -31,6 +31,7 @@ function SideNav({ route, onNavigate }: { route: string; onNavigate: () => void 
     <nav className="ds-tree" aria-label="Design system">
       {leaf('home', 'Home', 0)}
       {leaf('get-started', 'Get started', 0)}
+      {leaf('whats-new', "What's new", 0)}
       {branch('foundations', 'Foundations', [leaf('foundations', 'Design tokens', 1), leaf('iconography', 'Iconography', 1), leaf('theme', 'MUI theme', 1)])}
       {LEVELS.map(([lv, name]) => branch(lv, name, CATALOG.filter(c => c.level === lv).map(c => leaf('c-' + c.id, c.name, 1, c.status === 'planned' ? <span className="ds-small" style={{ marginLeft: 'auto' }}>B{c.batch}</span> : undefined)), 'level-' + lv))}
     </nav>
@@ -43,6 +44,7 @@ function Shell() {
   let page: React.ReactNode;
   if (route === 'home') page = <Home />;
   else if (route === 'get-started') page = <GetStarted />;
+  else if (route === 'whats-new') page = <WhatsNew />;
   else if (route === 'foundations') page = <Foundations />;
   else if (route === 'theme') page = <ThemePage />;
   else if (route === 'iconography' || route.startsWith('c-icon--') || route === 'c-icon') page = <Iconography />;

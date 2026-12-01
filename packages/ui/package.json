@@ -1,22 +1,20 @@
 {
   "name": "@lumberfi/ui",
   "version": "2.0.0-alpha.1",
-  "description": "Lumber UI components on MUI 9 and MUI X 9 Premium.",
+  "description": "Lumber UI components on MUI 9 and MUI X 9 Premium. Includes the theme (LumberProvider, createLumberTheme) and tokens.",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
     }
   },
   "files": [
     "dist"
   ],
   "dependencies": {
-    "@lumberfi/theme": "2.0.0-alpha.1",
-    "@lumberfi/tokens": "2.0.0-alpha.1",
     "@base-ui/react": "^1.9.0",
     "dayjs": "^1.11.13",
     "stylis": "^4.2.0",

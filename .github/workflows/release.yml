@@ -1,0 +1,32 @@
+# On main: Changesets opens (or updates) a "Version packages" PR from the pending changesets.
+# Merging that PR bumps versions, writes CHANGELOG.md, tags the release and publishes to GitHub Packages.
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  packages: write
+  pull-requests: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@lumberfi'
+      - run: npm ci
+      - uses: changesets/action@v1
+        with:
+          version: npx changeset version
+          publish: npm run release
+          commit: 'Version packages'
+          title: 'Version packages'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

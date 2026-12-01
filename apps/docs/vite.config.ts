@@ -22,8 +22,7 @@ export default defineConfig(({ mode }) => {
     server: { port: 5173, fs: { allow: [root] } },
     preview: { port: 4173 },
     build: {
-      outDir: path.join(root, 'dist/site'), emptyOutDir: true, target: 'es2020', chunkSizeWarningLimit: 4000,
-      rollupOptions: { output: { manualChunks: { mui: ['@mui/material', '@emotion/react', '@emotion/styled'], 'mui-x': ['@mui/x-data-grid-premium', '@mui/x-date-pickers-pro', '@mui/x-charts-premium', '@mui/x-tree-view-pro'] } } },
+      outDir: path.join(root, 'dist/site'), emptyOutDir: true, target: 'es2020', chunkSizeWarningLimit: 4000
     },
   };
 });

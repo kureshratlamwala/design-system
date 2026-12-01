@@ -4,7 +4,7 @@ node_modules/
 dist/
 scripts/.tokens.mjs
 apps/docs/src/generated/
-packages/tokens/dist/
 .vercel
 *.log
 packages/theme/src/components.generated.ts
+packages/*/dist/

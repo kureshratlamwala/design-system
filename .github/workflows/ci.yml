@@ -1,0 +1,33 @@
+# Every pull request and every push to main: typecheck, token audit, build and the full browser suite.
+# Nightly as well, so date-dependent views (calendars, pickers) are checked every day.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LUMBER_MUI_X_LICENSE: ${{ secrets.LUMBER_MUI_X_LICENSE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm test
+      - name: Packages build and install in a clean app
+        run: npm run build:packages && node scripts/smoke-install.mjs

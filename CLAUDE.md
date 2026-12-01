@@ -53,10 +53,21 @@ Touch only its folder. If a change needs a new token, edit `tokens.ts` too. If a
 
 ## Commands
 
+- `npm run dev`: the docs site with hot reload at http://localhost:5173.
 - `npm run gen`: regenerate indexes.
 - `npm run typecheck`.
-- `npm run build`: tokens, guards, API extraction, docs.
-- `npm test`: token audit, build, units (rem), conformance, axe pages and popups.
-- `npm test -- --only <name>`: the same, scoped to one component.
+- `npm run build`: prebuild, then the docs site to `dist/site` (what Vercel deploys).
+- `npm run build:packages`: the three packages to `packages/*/dist` (tsup).
+- `npm test`: token audit, build, then units (rem), conformance and axe (every page and popup) against `vite preview`.
+- `npm test -- --only <folder>`: the same, scoped to one component folder.
+- `npm test -- --url <url>`: the browser checks against a running site, e.g. a Vercel preview.
+
+## Releases
+
+- Pushes to `main` deploy the docs to production on Vercel. Every PR gets a protected preview URL.
+- Changesets collects the notes into a "Version packages" PR. Merging it:
+  1. bumps the three packages together;
+  2. writes the CHANGELOGs, which the docs show on What's new;
+  3. publishes to GitHub Packages.
 
 The MUI X licence key comes from `LUMBER_MUI_X_LICENSE` (Vercel env) or `.env.local`. Never commit it.

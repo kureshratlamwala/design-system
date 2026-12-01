@@ -1,22 +1,19 @@
 {
   "name": "@lumberfi/theme",
   "version": "2.0.0-alpha.1",
-  "description": "Lumber MUI theme: createLumberTheme() built from @lumberfi/tokens.",
+  "description": "Lumber MUI theme: createLumberTheme() and LumberProvider, built from the Lumber tokens (bundled).",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
     }
   },
   "files": [
     "dist"
   ],
-  "dependencies": {
-    "@lumberfi/tokens": "2.0.0-alpha.1"
-  },
   "peerDependencies": {
     "@mui/material": "^9.6.0",
     "@emotion/react": "^11.13.0",

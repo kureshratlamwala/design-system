@@ -67,7 +67,10 @@ export function GetStarted() {
   return <>
     <Title eyebrow="Get started" t="Install and set up" d="Three steps for developers. The same steps apply when Claude builds a screen." />
     <h2 className="ds-h2">1. Install</h2>
-    <CodeBlock label="terminal" code={`npm install @lumberfi/ui @lumberfi/theme @lumberfi/tokens \\\n  @mui/material@^9 @emotion/react @emotion/styled \\\n  @mui/x-data-grid-premium@^9 @mui/x-date-pickers-pro@^9 @mui/x-license@^9 dayjs`} />
+    <p className="ds-p">The packages live in GitHub Packages, the Lumberfi organisation's private npm registry. Point the @lumberfi scope at it once per repo, with a GitHub token that can read packages (<code>read:packages</code>) in <code>NPM_TOKEN</code>. CI uses the workflow's <code>GITHUB_TOKEN</code>.</p>
+    <CodeBlock label=".npmrc" code={`@lumberfi:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=\${NPM_TOKEN}`} />
+    <CodeBlock label="terminal" code={`npm install @lumberfi/ui \\\n  @mui/material@^9 @mui/system@^9 @emotion/react @emotion/styled \\\n  @mui/x-data-grid-premium@^9 @mui/x-date-pickers-pro@^9 @mui/x-charts-premium@^9 @mui/x-tree-view-pro@^9 @mui/x-license@^9`} />
+    <p className="ds-p"><code>@lumberfi/ui</code> includes the theme and tokens. Install <code>@lumberfi/tokens</code> on its own only for non-React work (CSS variables, Figma variables). Versions follow semver; see <a href="/whats-new">What's new</a> before upgrading a major version.</p>
     <h2 className="ds-h2">2. Wrap the app once</h2>
     <CodeBlock label="main.tsx" code={`import { LumberProvider } from '@lumberfi/ui';\n\ncreateRoot(root).render(\n  <LumberProvider muiXLicenseKey={import.meta.env.VITE_MUI_X_LICENSE}>\n    <App />\n  </LumberProvider>\n);`} />
     <p className="ds-p">LumberProvider injects the tokens as CSS variables, the Lumber MUI theme, CssBaseline and the date adapter. No CSS import is needed.</p>
@@ -291,3 +294,20 @@ export function ComponentPage({ route }: { route: string }) {
 }
 
 export { highlight };
+
+/* ------------------------------------------------------------------ What's new */
+import changelog from '../../../packages/ui/CHANGELOG.md?raw';
+/** Release notes: the @lumberfi/ui CHANGELOG that Changesets writes on every release. */
+export function WhatsNew() {
+  const blocks: React.ReactNode[] = []; let list: string[] = [];
+  const flush = () => { if (list.length) blocks.push(<ul key={blocks.length} className="ds-ul">{list.map((l, i) => <li key={i}>{inline(l)}</li>)}</ul>); list = []; };
+  const inline = (t: string) => t.split(/(`[^`]+`)/).map((p, i) => p.startsWith('`') ? <code key={i}>{p.slice(1, -1)}</code> : p);
+  for (const line of changelog.split('\n').slice(1)) {
+    if (line.startsWith('## ')) { flush(); blocks.push(<h2 key={blocks.length} className="ds-h2">{line.slice(3)}</h2>); }
+    else if (line.startsWith('### ')) { flush(); blocks.push(<h3 key={blocks.length} className="ds-h3">{line.slice(4)}</h3>); }
+    else if (line.startsWith('- ')) list.push(line.slice(2));
+    else if (line.trim()) { flush(); blocks.push(<p key={blocks.length} className="ds-p">{inline(line)}</p>); }
+  }
+  flush();
+  return <><Title eyebrow="Releases" t="What's new" d="Every published version of @lumberfi/ui, newest first. Patch: fixes. Minor: new components, props and tokens. Major: removals and renames: read before upgrading." />{blocks}</>;
+}

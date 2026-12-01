@@ -82,7 +82,7 @@ export const StatusBadge = ({ status }: { status: string }) => <PhaseLozenge pha
  * (/components/side-panel/usage, /atoms, /foundations/tokens). Old hash links (#c-side-panel) still work: they redirect.
  */
 const FIXED: Array<[string, string]> = [['home', '/'], ['get-started', '/get-started'], ['foundations', '/foundations/tokens'],
-  ['iconography', '/foundations/icons'], ['theme', '/foundations/mui-theme'], ['fixtures', '/fixtures']];
+  ['iconography', '/foundations/icons'], ['theme', '/foundations/mui-theme'], ['whats-new', '/whats-new'], ['fixtures', '/fixtures']];
 /** Route id → URL path. */
 export function routeHref(route: string): string {
   const f = FIXED.find(([r]) => r === route); if (f) return f[1];
@@ -107,7 +107,7 @@ export function go(route: string) {
 /** Old hash links (#c-side-panel, #fixtures) redirect to their path once, so bookmarks and the test suite keep working. */
 function readRoute(): string {
   const h = location.hash.replace(/^#/, '');
-  if (h && /^(home|get-started|foundations|iconography|theme|fixtures|level-|c-)/.test(h)) { history.replaceState(null, '', routeHref(h)); }
+  if (h && /^(home|get-started|foundations|iconography|theme|whats-new|fixtures|level-|c-)/.test(h)) { history.replaceState(null, '', routeHref(h)); }
   return pathRoute(location.pathname);
 }
 /** The current route id; updates on navigation, back and forward. In-app links are plain <a href> paths handled here. */

@@ -17,6 +17,8 @@ if (!routes.length) { // default: every page in the docs navigation
 let bad = 0;
 for (const r of routes) {
   const p = await ctx.newPage(); await p.goto(site(file) + '#' + r); await p.waitForTimeout(400);
+  // Let open/fade transitions finish: axe measures contrast on what is painted, and a half-faded modal reads as low contrast.
+  await p.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(100);
   const res = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   // Brand-blue #2970ff text (4.32:1) is a pending design decision: identified by the colour axe measured, reported separately.
   const BRAND = /^#2970ff$/i; const isBrand = n => (n.any || []).some(c => BRAND.test(c.data?.fgColor || '') || BRAND.test(c.data?.bgColor || ''));
