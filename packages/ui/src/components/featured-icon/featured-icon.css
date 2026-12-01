@@ -1,0 +1,11 @@
+.lds-ficon{position:relative;display:inline-grid;place-items:center;flex:none}
+.lds-ficon--ring{width:1.25rem;height:1.25rem;color:var(--tone-fg)}
+.lds-ficon--ring::before,.lds-ficon--ring::after{content:"";position:absolute;border-radius:50%;border:0.104rem solid currentColor;pointer-events:none}
+.lds-ficon--ring::before{inset:-0.2083rem;opacity:.3}.lds-ficon--ring::after{inset:-0.46875rem;opacity:.1}
+.lds-ficon--tile{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--tone-bg);color:var(--tone-fg);box-shadow:0 0 0 0.375rem var(--tone-halo)}
+.lds-ficon[data-tone=information]{--tone-fg:var(--lds-color-text-information);--tone-bg:var(--lds-color-background-selected);--tone-halo:var(--lds-color-background-information)}
+.lds-ficon[data-tone=brand]{--tone-fg:var(--lds-color-icon-brand);--tone-bg:var(--lds-color-background-selected);--tone-halo:var(--lds-color-background-information)}
+.lds-ficon[data-tone=success]{--tone-fg:var(--lds-color-text-success);--tone-bg:var(--lds-palette-green-50);--tone-halo:var(--lds-color-background-success-subtlest)}
+.lds-ficon[data-tone=warning]{--tone-fg:var(--lds-color-text-warning);--tone-bg:var(--lds-palette-yellow-50);--tone-halo:var(--lds-color-background-warning)}
+.lds-ficon[data-tone=danger]{--tone-fg:var(--lds-color-text-danger);--tone-bg:var(--lds-palette-red-100);--tone-halo:var(--lds-color-background-danger)}
+.lds-ficon[data-tone=neutral]{--tone-fg:var(--lds-color-icon);--tone-bg:var(--lds-color-background-neutral);--tone-halo:var(--lds-color-background-neutral-subtle)}

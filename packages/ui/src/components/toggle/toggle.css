@@ -1,0 +1,7 @@
+.lds-toggle{display:inline-flex;align-items:flex-start;gap:var(--lds-space-150);cursor:pointer;font:var(--lds-font-body);letter-spacing:var(--lds-font-letter-spacing)}
+.lds-toggle.is-disabled{cursor:not-allowed}
+.lds-toggle--label-left{flex-direction:row-reverse;justify-content:space-between;width:100%}
+.lds-toggle__text{display:flex;flex-direction:column;gap:0.125rem}
+.lds-toggle__label{font-weight:500;color:var(--lds-color-text-subtle)}
+.lds-toggle.is-disabled .lds-toggle__label{color:var(--lds-color-text-disabled)}
+.lds-toggle__desc{color:var(--lds-color-text-subtlest)}

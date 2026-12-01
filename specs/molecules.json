@@ -1,0 +1,1120 @@
+{
+ "$comment": "Frozen molecule specs (batch 3). Values from RECONCILIATION (product) where Figma differs; see each page's Figma vs product table. Lengths are rem (16 = 1rem); the browser reports px, so the test converts before comparing. 1px hairlines stay px.",
+ "components": {
+  "field": {
+   "mui": "FormControl",
+   "checks": [
+    {
+     "spec": "field--messages--helper--plain",
+     "state": "rest",
+     "target": "label",
+     "expect": {
+      "font-size": "0.875rem",
+      "font-weight": "500",
+      "color": "rgb(54, 65, 82)"
+     }
+    },
+    {
+     "spec": "field--messages--helper--plain",
+     "state": "rest",
+     "target": ".lds-msg",
+     "expect": {
+      "font-size": "0.8125rem",
+      "color": "rgb(75, 85, 101)"
+     }
+    },
+    {
+     "spec": "field--messages--error--plain",
+     "state": "rest",
+     "target": ".lds-msg",
+     "expect": {
+      "color": "rgb(180, 35, 24)",
+      "font-weight": "500"
+     }
+    },
+    {
+     "spec": "field--messages--warning--plain",
+     "state": "rest",
+     "target": ".lds-msg",
+     "expect": {
+      "color": "rgb(181, 71, 8)",
+      "font-weight": "500"
+     }
+    },
+    {
+     "spec": "field--messages--helper--required",
+     "state": "rest",
+     "target": ".MuiFormLabel-asterisk",
+     "expect": {
+      "color": "rgb(217, 45, 32)"
+     }
+    }
+   ]
+  },
+  "text-field": {
+   "mui": "OutlinedInput",
+   "checks": [
+    {
+     "spec": "text-field--size--sm",
+     "state": "rest",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "height": "2.25rem",
+      "padding-left": "0.75rem",
+      "border-top-left-radius": "0.5rem",
+      "border-top-color": "rgb(205, 213, 223)",
+      "box-shadow": "~rgba(16, 24, 40, 0.05)",
+      "background-color": "rgb(255, 255, 255)"
+     }
+    },
+    {
+     "spec": "text-field--size--md",
+     "state": "rest",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "height": "2.5rem",
+      "padding-left": "0.75rem"
+     }
+    },
+    {
+     "spec": "text-field--size--lg",
+     "state": "rest",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "height": "3rem",
+      "padding-left": "0.875rem"
+     }
+    },
+    {
+     "spec": "text-field--states----default",
+     "state": "rest",
+     "target": "input",
+     "expect": {
+      "font-size": "0.875rem",
+      "font-weight": "500",
+      "color": "rgb(17, 25, 39)"
+     }
+    },
+    {
+     "spec": "text-field--states----hover",
+     "state": "rest",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "border-top-color": "rgb(154, 164, 178)"
+     }
+    },
+    {
+     "spec": "text-field--states----focus",
+     "state": "rest",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "border-top-color": "rgb(41, 112, 255)",
+      "box-shadow": "~rgb(245, 248, 255) 0px 0px 0px 0.25rem"
+     }
+    },
+    {
+     "spec": "text-field--states----error",
+     "state": "rest",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "border-top-color": "rgb(253, 162, 155)"
+     }
+    },
+    {
+     "spec": "text-field--states----disabled",
+     "state": "rest",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "background-color": "rgb(248, 250, 252)",
+      "box-shadow": "none"
+     }
+    },
+    {
+     "spec": "text-field--states----default",
+     "state": "focus",
+     "target": ".MuiOutlinedInput-root",
+     "expect": {
+      "border-top-color": "rgb(41, 112, 255)",
+      "box-shadow": "~rgb(245, 248, 255) 0px 0px 0px 0.25rem"
+     }
+    }
+   ]
+  },
+  "select": {
+   "mui": "Popper + Autocomplete",
+   "checks": [
+    {
+     "spec": "select--size--sm",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "2.25rem"
+     }
+    },
+    {
+     "spec": "select--size--md",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "2.5rem",
+      "padding-left": "0.75rem",
+      "border-top-color": "rgb(205, 213, 223)",
+      "border-top-left-radius": "0.5rem",
+      "box-shadow": "~rgba(16, 24, 40, 0.05)"
+     }
+    },
+    {
+     "spec": "select--size--lg",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "3rem",
+      "padding-left": "0.875rem"
+     }
+    },
+    {
+     "spec": "select--states----focus",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "border-top-color": "rgb(41, 112, 255)",
+      "box-shadow": "~rgb(245, 248, 255) 0px 0px 0px 0.25rem"
+     }
+    },
+    {
+     "spec": "select--states----error",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "border-top-color": "rgb(253, 162, 155)"
+     }
+    },
+    {
+     "spec": "select--states----default",
+     "state": "rest",
+     "target": ".lds-fieldbox__value",
+     "expect": {
+      "color": "rgb(105, 117, 134)",
+      "font-weight": "400"
+     }
+    }
+   ]
+  },
+  "date-picker": {
+   "mui": "MUI X DesktopDatePicker",
+   "checks": [
+    {
+     "spec": "date-picker--size--sm",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "2.25rem"
+     }
+    },
+    {
+     "spec": "date-picker--size--md",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "2.5rem"
+     }
+    },
+    {
+     "spec": "date-picker--states----focus",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "border-top-color": "rgb(41, 112, 255)"
+     }
+    }
+   ]
+  },
+  "date-range-picker": {
+   "mui": "MUI X DesktopDateRangePicker",
+   "checks": [
+    {
+     "spec": "date-range-picker--size--lg",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "3rem"
+     }
+    },
+    {
+     "spec": "date-range-picker--states--set--default",
+     "state": "rest",
+     "target": ".lds-fieldbox__value",
+     "expect": {
+      "font-weight": "500",
+      "color": "rgb(17, 25, 39)"
+     }
+    }
+   ]
+  },
+  "time-picker": {
+   "mui": "MUI X DesktopTimePicker",
+   "checks": [
+    {
+     "spec": "time-picker--size--md",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "2.5rem"
+     }
+    },
+    {
+     "spec": "time-picker--size--sm",
+     "state": "rest",
+     "target": ".lds-fieldbox",
+     "expect": {
+      "height": "2.25rem"
+     }
+    }
+   ]
+  },
+  "file-upload": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "file-upload--states--empty--default",
+     "state": "rest",
+     "target": ".lds-upload__zone",
+     "expect": {
+      "border-top-style": "dashed",
+      "border-top-color": "rgb(205, 213, 223)",
+      "border-top-left-radius": "0.5rem",
+      "padding-top": "1.25rem"
+     }
+    },
+    {
+     "spec": "file-upload--states--empty--hover",
+     "state": "rest",
+     "target": ".lds-upload__zone",
+     "expect": {
+      "border-top-color": "rgb(41, 112, 255)",
+      "background-color": "rgb(245, 248, 255)"
+     }
+    },
+    {
+     "spec": "file-upload--files--failed--default",
+     "state": "rest",
+     "target": ".lds-file",
+     "expect": {
+      "background-color": "rgb(254, 243, 242)",
+      "border-top-color": "rgb(253, 162, 155)"
+     }
+    },
+    {
+     "spec": "file-upload--files--uploading--default",
+     "state": "rest",
+     "target": ".MuiLinearProgress-bar",
+     "expect": {
+      "background-color": "rgb(41, 112, 255)"
+     }
+    }
+   ]
+  },
+  "filter-chip": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "filter-chip--states--false--default",
+     "state": "rest",
+     "target": ".lds-fchip",
+     "expect": {
+      "height": "2.25rem",
+      "color": "rgb(41, 112, 255)",
+      "border-top-left-radius": "0.5rem",
+      "font-size": "0.875rem"
+     }
+    },
+    {
+     "spec": "filter-chip--states--true--default",
+     "state": "rest",
+     "target": ".lds-fchip",
+     "expect": {
+      "background-color": "rgb(239, 244, 255)",
+      "border-top-color": "rgb(209, 224, 255)"
+     }
+    },
+    {
+     "spec": "filter-chip--states--false--hover",
+     "state": "rest",
+     "target": ".lds-fchip",
+     "expect": {
+      "background-color": "rgb(248, 250, 252)"
+     }
+    },
+    {
+     "spec": "filter-chip--states--true--default",
+     "state": "rest",
+     "target": ".lds-fchip__label",
+     "expect": {
+      "font-weight": "600"
+     }
+    }
+   ]
+  },
+  "tag": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "tag--content--text--md",
+     "state": "rest",
+     "target": ".lds-tag",
+     "expect": {
+      "height": "1.75rem",
+      "padding-left": "0.625rem",
+      "border-top-color": "rgb(205, 213, 223)",
+      "border-top-left-radius": "0.375rem",
+      "font-size": "0.875rem",
+      "color": "rgb(54, 65, 82)"
+     }
+    },
+    {
+     "spec": "tag--content--text--sm",
+     "state": "rest",
+     "target": ".lds-tag",
+     "expect": {
+      "height": "1.5rem",
+      "font-size": "0.75rem"
+     }
+    },
+    {
+     "spec": "tag--content--text--lg",
+     "state": "rest",
+     "target": ".lds-tag",
+     "expect": {
+      "height": "2rem"
+     }
+    },
+    {
+     "spec": "tag--kinds--toggle--hover",
+     "state": "rest",
+     "target": ".lds-tag",
+     "expect": {
+      "background-color": "rgb(248, 250, 252)"
+     }
+    }
+   ]
+  },
+  "split-button": {
+   "mui": "ButtonGroup + Button + Menu",
+   "checks": [
+    {
+     "spec": "split-button--states--primary--default",
+     "state": "rest",
+     "target": ".MuiButton-root",
+     "expect": {
+      "height": "2.5rem",
+      "background-color": "rgb(41, 112, 255)"
+     }
+    },
+    {
+     "spec": "split-button--states--primary--default",
+     "state": "rest",
+     "target": ".MuiButtonGroup-firstButton",
+     "expect": {
+      "border-right-color": "rgb(209, 224, 255)"
+     }
+    },
+    {
+     "spec": "split-button--size--xs",
+     "state": "rest",
+     "target": ".MuiButtonGroup-lastButton",
+     "expect": {
+      "width": "1.75rem",
+      "height": "2rem"
+     }
+    },
+    {
+     "spec": "split-button--size--md",
+     "state": "rest",
+     "target": ".MuiButtonGroup-lastButton",
+     "expect": {
+      "width": "2.5rem"
+     }
+    }
+   ]
+  },
+  "tabs": {
+   "mui": "Tabs + Tab",
+   "checks": [
+    {
+     "spec": "tabs--types--underline--default",
+     "state": "rest",
+     "target": ".MuiTab-root:not(.Mui-selected)",
+     "expect": {
+      "padding-left": "0.75rem",
+      "font-size": "0.875rem",
+      "font-weight": "600",
+      "color": "rgb(75, 85, 101)"
+     }
+    },
+    {
+     "spec": "tabs--types--underline--default",
+     "state": "rest",
+     "target": ".Mui-selected",
+     "expect": {
+      "color": "rgb(41, 112, 255)"
+     }
+    },
+    {
+     "spec": "tabs--types--underline--default",
+     "state": "rest",
+     "target": ".Mui-selected::after",
+     "expect": {
+      "height": "0.125rem",
+      "background-color": "rgb(41, 112, 255)"
+     }
+    },
+    {
+     "spec": "tabs--types--underline-filled--default",
+     "state": "rest",
+     "target": ".Mui-selected",
+     "expect": {
+      "background-color": "rgb(245, 248, 255)"
+     }
+    },
+    {
+     "spec": "tabs--types--underline-filled--default",
+     "state": "rest",
+     "target": ".Mui-selected::after",
+     "expect": {
+      "height": "0.1875rem"
+     }
+    },
+    {
+     "spec": "tabs--types--button-brand--default",
+     "state": "rest",
+     "target": ".Mui-selected",
+     "expect": {
+      "background-color": "rgb(239, 244, 255)",
+      "color": "rgb(0, 64, 193)",
+      "border-top-left-radius": "0.375rem"
+     }
+    },
+    {
+     "spec": "tabs--size--md",
+     "state": "rest",
+     "target": ".MuiTab-root",
+     "expect": {
+      "font-size": "1rem"
+     }
+    }
+   ]
+  },
+  "segmented-control": {
+   "mui": "ToggleButtonGroup",
+   "checks": [
+    {
+     "spec": "segmented-control--variants--neutral--default",
+     "state": "rest",
+     "target": ".MuiToggleButtonGroup-root",
+     "expect": {
+      "height": "2.25rem",
+      "background-color": "rgb(238, 242, 246)",
+      "padding-left": "0.25rem"
+     }
+    },
+    {
+     "spec": "segmented-control--variants--neutral--default",
+     "state": "rest",
+     "target": ".Mui-selected",
+     "expect": {
+      "background-color": "rgb(255, 255, 255)",
+      "color": "rgb(54, 65, 82)"
+     }
+    },
+    {
+     "spec": "segmented-control--variants--bordered--default",
+     "state": "rest",
+     "target": ".Mui-selected",
+     "expect": {
+      "background-color": "rgb(245, 248, 255)",
+      "color": "rgb(0, 64, 193)"
+     }
+    },
+    {
+     "spec": "segmented-control--variants--bordered--default",
+     "state": "rest",
+     "target": ".MuiToggleButtonGroup-root",
+     "expect": {
+      "height": "2.25rem",
+      "border-top-color": "rgb(205, 213, 223)"
+     }
+    },
+    {
+     "spec": "segmented-control--variants--dark--default",
+     "state": "rest",
+     "target": ".Mui-selected",
+     "expect": {
+      "background-color": "rgb(17, 25, 39)",
+      "color": "rgb(255, 255, 255)"
+     }
+    },
+    {
+     "spec": "segmented-control--size--md",
+     "state": "rest",
+     "target": ".MuiToggleButtonGroup-root",
+     "expect": {
+      "height": "2.5rem"
+     }
+    }
+   ]
+  },
+  "breadcrumbs": {
+   "mui": "Breadcrumbs",
+   "checks": [
+    {
+     "spec": "breadcrumbs--states--chevron--default",
+     "state": "rest",
+     "target": "[aria-current]",
+     "expect": {
+      "color": "rgb(41, 112, 255)",
+      "font-weight": "600",
+      "font-size": "0.875rem"
+     }
+    },
+    {
+     "spec": "breadcrumbs--states--chevron--default",
+     "state": "rest",
+     "target": ".lds-crumb",
+     "expect": {
+      "color": "rgb(75, 85, 101)"
+     }
+    },
+    {
+     "spec": "breadcrumbs--states--chevron--hover",
+     "state": "rest",
+     "target": ".lds-crumb",
+     "expect": {
+      "background-color": "rgb(238, 242, 246)"
+     }
+    }
+   ]
+  },
+  "pagination": {
+   "mui": "Pagination",
+   "checks": [
+    {
+     "spec": "pagination--variants--full--false",
+     "state": "rest",
+     "target": ".MuiPaginationItem-page.Mui-selected",
+     "expect": {
+      "height": "2.25rem",
+      "background-color": "rgb(238, 242, 246)",
+      "font-weight": "600"
+     }
+    }
+   ]
+  },
+  "stepper": {
+   "mui": "Stepper",
+   "checks": [
+    {
+     "spec": "stepper--progress--1--horizontal",
+     "state": "rest",
+     "target": ".lds-step__dot.is-done",
+     "expect": {
+      "width": "1.5rem",
+      "background-color": "rgb(41, 112, 255)"
+     }
+    },
+    {
+     "spec": "stepper--progress--1--horizontal",
+     "state": "rest",
+     "target": ".lds-step__dot.is-current",
+     "expect": {
+      "border-top-color": "rgb(41, 112, 255)",
+      "color": "rgb(41, 112, 255)"
+     }
+    },
+    {
+     "spec": "stepper--progress--1--horizontal",
+     "state": "rest",
+     "target": ".MuiStepConnector-line",
+     "expect": {
+      "border-top-color": "rgb(41, 112, 255)",
+      "border-top-width": "0.125rem"
+     }
+    }
+   ]
+  },
+  "section-message": {
+   "mui": "Alert",
+   "checks": [
+    {
+     "spec": "section-message--appearance--information--false",
+     "state": "rest",
+     "target": ".MuiAlert-root",
+     "expect": {
+      "background-color": "rgb(245, 248, 255)",
+      "border-top-color": "rgb(178, 204, 255)",
+      "color": "rgb(0, 64, 193)",
+      "border-top-left-radius": "0.75rem",
+      "padding-left": "1rem"
+     }
+    },
+    {
+     "spec": "section-message--appearance--error--false",
+     "state": "rest",
+     "target": ".MuiAlert-root",
+     "expect": {
+      "background-color": "rgb(254, 243, 242)",
+      "color": "rgb(180, 35, 24)"
+     }
+    },
+    {
+     "spec": "section-message--appearance--success--false",
+     "state": "rest",
+     "target": ".MuiAlert-root",
+     "expect": {
+      "background-color": "rgb(236, 253, 243)",
+      "color": "rgb(6, 118, 71)"
+     }
+    },
+    {
+     "spec": "section-message--appearance--neutral--false",
+     "state": "rest",
+     "target": ".MuiAlert-root",
+     "expect": {
+      "background-color": "rgb(248, 250, 252)"
+     }
+    }
+   ]
+  },
+  "banner": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "banner--appearance--warning--false",
+     "state": "rest",
+     "target": ".lds-banner",
+     "expect": {
+      "border-top-color": "rgb(254, 223, 137)",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top-left-radius": "0.75rem"
+     }
+    },
+    {
+     "spec": "banner--appearance--warning--false",
+     "state": "rest",
+     "target": ".lds-banner__icon",
+     "expect": {
+      "background-color": "rgb(255, 250, 235)",
+      "width": "2.5rem"
+     }
+    }
+   ]
+  },
+  "inline-message": {
+   "mui": "Custom + Popover",
+   "checks": [
+    {
+     "spec": "inline-message--states--warning--default",
+     "state": "rest",
+     "target": ".lds-inline-msg",
+     "expect": {
+      "color": "rgb(181, 71, 8)"
+     }
+    },
+    {
+     "spec": "inline-message--states--error--default",
+     "state": "rest",
+     "target": ".lds-inline-msg",
+     "expect": {
+      "color": "rgb(180, 35, 24)"
+     }
+    }
+   ]
+  },
+  "toast": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "toast--appearance--success--false",
+     "state": "rest",
+     "target": ".lds-toast",
+     "expect": {
+      "background-color": "rgb(246, 254, 249)",
+      "border-top-color": "rgb(117, 224, 167)",
+      "color": "rgb(6, 118, 71)"
+     }
+    },
+    {
+     "spec": "toast--appearance--error--false",
+     "state": "rest",
+     "target": ".lds-toast",
+     "expect": {
+      "background-color": "rgb(255, 251, 250)",
+      "color": "rgb(180, 35, 24)"
+     }
+    }
+   ]
+  },
+  "empty-state": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "empty-state--appearance--boxed--false",
+     "state": "rest",
+     "target": ".lds-empty",
+     "expect": {
+      "border-top-style": "dashed",
+      "border-top-color": "rgb(205, 213, 223)",
+      "padding-top": "3.5rem"
+     }
+    },
+    {
+     "spec": "empty-state--appearance--boxed--false",
+     "state": "rest",
+     "target": ".lds-empty__title",
+     "expect": {
+      "font-size": "1rem",
+      "font-weight": "600",
+      "color": "rgb(17, 25, 39)"
+     }
+    }
+   ]
+  },
+  "metric-card": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "metric-card--appearance--default--false",
+     "state": "rest",
+     "target": ".lds-metric",
+     "expect": {
+      "padding-left": "1.5rem",
+      "border-top-left-radius": "0.75rem",
+      "border-top-color": "rgb(227, 232, 239)"
+     }
+    },
+    {
+     "spec": "metric-card--appearance--default--false",
+     "state": "rest",
+     "target": ".lds-metric__value",
+     "expect": {
+      "font-size": "1.5rem",
+      "font-weight": "600"
+     }
+    }
+   ]
+  },
+  "detail-list": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "detail-list--variants--table--default",
+     "state": "rest",
+     "target": ".lds-dl__row + .lds-dl__row",
+     "expect": {
+      "border-top-color": "rgb(227, 232, 239)",
+      "padding-left": "1.25rem"
+     }
+    },
+    {
+     "spec": "detail-list--variants--strip--default",
+     "state": "rest",
+     "target": ".lds-dl__value",
+     "expect": {
+      "font-size": "1rem",
+      "font-weight": "600"
+     }
+    }
+   ]
+  },
+  "change-summary": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "change-summary--variants--box--false",
+     "state": "rest",
+     "target": ".lds-change__old",
+     "expect": {
+      "text-decoration-line": "line-through",
+      "color": "rgb(75, 85, 101)"
+     }
+    },
+    {
+     "spec": "change-summary--variants--box--false",
+     "state": "rest",
+     "target": ".lds-change__new",
+     "expect": {
+      "color": "rgb(0, 64, 193)",
+      "font-weight": "600"
+     }
+    },
+    {
+     "spec": "change-summary--variants--box--false",
+     "state": "rest",
+     "target": ".lds-change__old-note",
+     "expect": {
+      "color": "rgb(180, 35, 24)"
+     }
+    }
+   ]
+  },
+  "avatar-item": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "avatar-item--states--true--default",
+     "state": "rest",
+     "target": ".lds-avatar-item__primary",
+     "expect": {
+      "color": "rgb(41, 112, 255)",
+      "font-weight": "600"
+     }
+    },
+    {
+     "spec": "avatar-item--size--sm",
+     "state": "rest",
+     "target": ".MuiAvatar-root",
+     "expect": {
+      "width": "1.5rem"
+     }
+    }
+   ]
+  },
+  "status-menu-button": {
+   "mui": "Custom + DropdownMenu",
+   "checks": [
+    {
+     "spec": "status-menu-button--states--enabled--default",
+     "state": "rest",
+     "target": ".lds-status-btn",
+     "expect": {
+      "height": "1.75rem",
+      "border-top-color": "rgb(205, 213, 223)"
+     }
+    }
+   ]
+  },
+  "period-navigator": {
+   "mui": "IconButton group",
+   "checks": [
+    {
+     "spec": "period-navigator--size--md--middle",
+     "state": "rest",
+     "target": ".lds-period",
+     "expect": {
+      "height": "2.5rem",
+      "border-top-color": "rgb(205, 213, 223)",
+      "border-radius": "0.5rem"
+     }
+    },
+    {
+     "spec": "period-navigator--size--sm--middle",
+     "state": "rest",
+     "target": ".lds-period",
+     "expect": {
+      "height": "2.25rem"
+     }
+    },
+    {
+     "spec": "period-navigator--size--md--middle",
+     "state": "rest",
+     "target": ".lds-period__label",
+     "expect": {
+      "font-size": "0.875rem",
+      "font-weight": "500",
+      "color": "rgb(17, 25, 39)"
+     }
+    }
+   ]
+  },
+  "segmented-progress": {
+   "mui": "Custom",
+   "checks": [
+    {
+     "spec": "segmented-progress--data--hours--true",
+     "state": "rest",
+     "target": ".lds-segbar__track",
+     "expect": {
+      "height": "0.5rem",
+      "border-radius": "0.25rem",
+      "background-color": "rgb(238, 242, 246)"
+     }
+    },
+    {
+     "spec": "segmented-progress--data--hours--true",
+     "state": "rest",
+     "target": ".lds-segbar__seg[data-lds-color=orange]",
+     "expect": {
+      "background-color": "rgb(247, 144, 9)"
+     }
+    },
+    {
+     "spec": "segmented-progress--data--hours--true",
+     "state": "rest",
+     "target": ".lds-segbar__seg[data-lds-color=teal]",
+     "expect": {
+      "background-color": "rgb(21, 183, 158)"
+     }
+    },
+    {
+     "spec": "segmented-progress--data--hours--true",
+     "state": "rest",
+     "target": ".lds-segbar__value",
+     "expect": {
+      "font-weight": "600",
+      "color": "rgb(17, 25, 39)"
+     }
+    }
+   ]
+  },
+  "overlay": {
+   "mui": "Backdrop",
+   "checks": [
+    {
+     "spec": "overlay--content--none--default",
+     "state": "rest",
+     "target": ".lds-overlay",
+     "expect": {
+      "background-color": "rgba(17, 25, 39, 0.3)",
+      "position": "absolute"
+     }
+    }
+   ]
+  },
+  "number-field": {
+   "mui": "Base UI NumberField",
+   "checks": [
+    {
+     "spec": "number-field--format--currency--default",
+     "state": "rest",
+     "target": ".lds-numfield",
+     "expect": {
+      "height": "2.5rem",
+      "border-top-color": "rgb(205, 213, 223)",
+      "border-radius": "0.5rem"
+     }
+    },
+    {
+     "spec": "number-field--format--currency--default",
+     "state": "rest",
+     "target": ".lds-numfield__input",
+     "expect": {
+      "text-align": "right",
+      "font-size": "0.875rem"
+     }
+    }
+   ]
+  },
+  "chip-toggle": {
+   "mui": "ToggleButtonGroup",
+   "checks": [
+    {
+     "spec": "chip-toggle--mode--true--default",
+     "state": "rest",
+     "target": ".lds-chiptoggle__chip.Mui-selected",
+     "expect": {
+      "height": "2.5rem",
+      "border-top-color": "rgb(41, 112, 255)",
+      "background-color": "rgb(245, 248, 255)",
+      "color": "rgb(0, 64, 193)"
+     }
+    },
+    {
+     "spec": "chip-toggle--mode--true--default",
+     "state": "rest",
+     "target": ".lds-chiptoggle__chip:not(.Mui-selected)",
+     "expect": {
+      "border-top-color": "rgb(205, 213, 223)",
+      "background-color": "rgb(255, 255, 255)"
+     }
+    }
+   ]
+  },
+  "slider": {
+   "mui": "Slider",
+   "checks": [
+    {
+     "spec": "slider--kind--false--default",
+     "state": "rest",
+     "target": ".MuiSlider-thumb",
+     "expect": {
+      "width": "1.25rem",
+      "background-color": "rgb(255, 255, 255)",
+      "border-top-color": "rgb(41, 112, 255)"
+     }
+    },
+    {
+     "spec": "slider--kind--false--default",
+     "state": "rest",
+     "target": ".MuiSlider-rail",
+     "expect": {
+      "background-color": "rgb(227, 232, 239)"
+     }
+    }
+   ]
+  },
+  "list": {
+   "mui": "List",
+   "checks": [
+    {
+     "spec": "list--content--people--",
+     "state": "rest",
+     "target": ".lds-list__btn",
+     "expect": {
+      "min-height": "3.5rem"
+     }
+    },
+    {
+     "spec": "list--content--people--multiple",
+     "state": "rest",
+     "target": ".lds-list__btn.is-selected",
+     "expect": {
+      "background-color": "rgb(245, 248, 255)"
+     }
+    }
+   ]
+  },
+  "simple-table": {
+   "mui": "Table",
+   "checks": [
+    {
+     "spec": "simple-table--size--md--default",
+     "state": "rest",
+     "target": ".MuiTableHead-root .MuiTableCell-root",
+     "expect": {
+      "background-color": "rgb(248, 250, 252)",
+      "font-weight": "600"
+     }
+    },
+    {
+     "spec": "simple-table--size--md--default",
+     "state": "rest",
+     "target": ".MuiTableFooter-root .MuiTableCell-root",
+     "expect": {
+      "background-color": "rgb(227, 232, 239)",
+      "font-weight": "600"
+     }
+    }
+   ]
+  },
+  "gauge": {
+   "mui": "MUI X Gauge",
+   "checks": [
+    {
+     "spec": "gauge--level--86--default",
+     "state": "rest",
+     "target": ".MuiGauge-valueArc",
+     "expect": {
+      "fill": "rgb(247, 144, 9)"
+     }
+    },
+    {
+     "spec": "gauge--level--100--default",
+     "state": "rest",
+     "target": ".MuiGauge-valueArc",
+     "expect": {
+      "fill": "rgb(217, 45, 32)"
+     }
+    }
+   ]
+  }
+ }
+}

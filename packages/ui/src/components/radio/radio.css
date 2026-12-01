@@ -1,0 +1,11 @@
+.lds-radio-group{border:0;margin:0;padding:0;min-width:0}
+.lds-radio-group__legend{padding:0;margin-bottom:0.625rem;font:var(--lds-font-body-medium);letter-spacing:var(--lds-font-letter-spacing);color:var(--lds-color-text-subtle)}
+.lds-radio-group__req{color:var(--lds-color-icon-danger);margin-left:0.125rem}
+.lds-radio-group__items.MuiRadioGroup-root{gap:var(--lds-space-150)}
+.lds-radio-group__items.MuiRadioGroup-row{column-gap:var(--lds-space-300)}
+.lds-radio__text{display:flex;flex-direction:column;gap:0.125rem}
+.lds-radio__desc{font-weight:400;color:var(--lds-color-text-subtlest)}
+.lds-radio-group__error{margin-top:var(--lds-space-075);font-size:0.8125rem;font-weight:500;color:var(--lds-color-text-danger)}
+.lds-radio-group--card .lds-radio{padding:var(--lds-space-200);border:1px solid var(--lds-color-border);border-radius:var(--lds-radius-medium);transition:border-color var(--lds-motion-duration-fast)}
+.lds-radio-group--card .lds-radio:hover{border-color:var(--lds-color-border-bold)}
+.lds-radio-group--card .lds-radio.is-checked{border-color:var(--lds-color-border-selected);background:var(--lds-color-background-brand-subtlest);box-shadow:0 0 0 1px var(--lds-color-border-selected)}

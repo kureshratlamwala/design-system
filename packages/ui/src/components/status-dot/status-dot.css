@@ -1,0 +1,7 @@
+.lds-sdot{display:inline-flex;align-items:center;gap:var(--lds-space-100);font:var(--lds-font-body-medium);letter-spacing:var(--lds-font-letter-spacing);color:var(--lds-color-text)}
+.lds-sdot__dot{width:0.5rem;height:0.5rem;border-radius:50%;flex:none;background:var(--lds-color-icon-subtlest)}
+.lds-sdot[data-tone=success] .lds-sdot__dot{background:var(--lds-color-background-success-bold)}
+.lds-sdot[data-tone=warning] .lds-sdot__dot{background:var(--lds-palette-yellow-500)}
+.lds-sdot[data-tone=danger] .lds-sdot__dot{background:var(--lds-color-icon-danger)}
+.lds-sdot[data-tone=information] .lds-sdot__dot{background:var(--lds-color-background-brand-bold)}
+.lds-sdot[data-tone=discovery] .lds-sdot__dot{background:var(--lds-color-icon-discovery)}
