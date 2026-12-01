@@ -10,7 +10,8 @@ import path from 'path';
 const root = path.resolve(__dirname, '../..');
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, root, 'LUMBER_'), ...process.env };
-  const license = env.LUMBER_MUI_X_LICENSE || '';
+  // Tolerate common paste slips in the dashboard: surrounding spaces or quotes, or a leading '=' copied from NAME=value.
+  const license = (env.LUMBER_MUI_X_LICENSE || '').trim().replace(/^=+/, '').replace(/^['"]|['"]$/g, '').trim();
   const logoFile = path.join(root, 'scripts/logo.txt');
   const logo = fs.existsSync(logoFile) ? fs.readFileSync(logoFile, 'utf8').trim() : '';
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'packages/ui/package.json'), 'utf8'));
