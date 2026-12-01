@@ -11,6 +11,9 @@ permissions:
 concurrency: release
 jobs:
   release:
+    # GitHub Packages only accepts the @lumberfi scope from a repository owned by the lumberfi organisation.
+    # Until the repository is transferred there, releases are skipped instead of failing on every push.
+    if: github.repository_owner == 'lumberfi'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
