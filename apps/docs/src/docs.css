@@ -34,9 +34,9 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .ds-main{flex:1;min-width:0;overflow-y:auto;scroll-behavior:smooth}
 .ds-side{transition:width var(--lds-motion-duration-slow) var(--lds-motion-easing-standard)}
 .ds-body.is-nav-hidden>.ds-side{width:0;border-right:0;overflow:hidden}
-.ds-page{padding:var(--lds-space-500) var(--lds-space-600) var(--lds-space-1000);max-width:75rem}
-.ds-page--wide{max-width:90rem}
-.ds-err{padding:var(--lds-space-200) var(--lds-space-600) 0}
+/* The page fills the main section, 2.5rem (40px) from every edge: the navigation, the window and the header. No max width. */
+.ds-page{padding:var(--lds-space-500);min-width:0}
+.ds-err{padding:var(--lds-space-200) var(--lds-space-500) 0}
 /* side nav */
 .ds-nav{padding:var(--lds-space-300) var(--lds-space-150) var(--lds-space-600)}
 .ds-nav__title{font:var(--lds-font-heading-small);padding:0 var(--lds-space-150) var(--lds-space-150)}
@@ -82,7 +82,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .ds-layer b{font:var(--lds-font-heading-xsmall)}
 .ds-layer__arrow{text-align:center;color:var(--lds-color-icon-subtlest);font-size:0.75rem;line-height:1}
 /* component page */
-.ds-tabs-sticky{position:sticky;top:0;z-index:5;background:var(--lds-elevation-surface);margin:0 calc(var(--lds-space-600) * -1);padding:0 var(--lds-space-600)}
+.ds-tabs-sticky{position:sticky;top:0;z-index:5;background:var(--lds-elevation-surface);margin:0 calc(var(--lds-space-500) * -1);padding:0 var(--lds-space-500)}
 .ds-example{border:1px solid var(--lds-color-border);border-radius:var(--lds-radius-large);overflow:hidden;margin-bottom:var(--lds-space-400)}
 .ds-example__head{display:flex;justify-content:space-between;gap:var(--lds-space-200);align-items:flex-start;padding:var(--lds-space-200) var(--lds-space-250);border-bottom:1px solid var(--lds-color-border-subtle)}
 .ds-example__head h3{margin:0;font:var(--lds-font-heading-small)}
