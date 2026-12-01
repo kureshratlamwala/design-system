@@ -1,0 +1,933 @@
+{
+ "note": "Draft for @mui/material 7.3+ with MUI X v9 (repo provided by the user: upstream mui-x 9.18.1, no Lumber modifications; MUI X 9 needs @mui/material ^7.3 or ^9). The app's actual @mui/material version is still to be confirmed. 'expose' = props Lumber passes through; 'lock' = MUI props the wrapper sets and does not expose.",
+ "rules": [
+  "All visuals come from the Lumber MUI theme (createTheme: palette, typography, shape, shadows, components.styleOverrides) generated from tokens. Wrappers never hard-code values.",
+  "Wrappers lock variant, color, size and disableRipple, and translate Lumber names (appearance, size) to MUI props.",
+  "sx, classes, slotProps and component overrides are not exposed. This is the main guard against drift.",
+  "Layout primitives (Box, Stack, Inline, Grid, Container, Show) stay Lumber-owned. They can sit on MUI Box but take only token names."
+ ],
+ "components": [
+  {
+   "name": "Button",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Button",
+   "expose": [
+    "appearance: primary|secondary|tertiary|subtle|danger|danger-secondary|link",
+    "size: xs|sm|md|lg",
+    "leadingIcon",
+    "trailingIcon",
+    "loading",
+    "fullWidth",
+    "disabled",
+    "type",
+    "onClick",
+    "href"
+   ],
+   "lock": [
+    "variant",
+    "color",
+    "size",
+    "disableElevation",
+    "disableRipple",
+    "sx",
+    "startIcon/endIcon (via leadingIcon/trailingIcon)"
+   ]
+  },
+  {
+   "name": "IconButton",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "IconButton",
+   "expose": [
+    "icon",
+    "label (required, aria-label)",
+    "appearance: subtle|secondary|inverse",
+    "size: xs|sm|md",
+    "disabled",
+    "onClick"
+   ],
+   "lock": [
+    "color",
+    "size",
+    "edge",
+    "disableRipple",
+    "sx"
+   ]
+  },
+  {
+   "name": "Icon",
+   "level": "atom",
+   "route": "custom",
+   "mui": "(SvgIcon optional)",
+   "expose": [
+    "name (Figma icon set, 1,195)",
+    "size",
+    "label"
+   ],
+   "lock": [
+    "color: currentColor only"
+   ]
+  },
+  {
+   "name": "Checkbox",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Checkbox + FormControlLabel",
+   "expose": [
+    "label",
+    "description",
+    "checked",
+    "indeterminate",
+    "disabled",
+    "onChange"
+   ],
+   "lock": [
+    "size",
+    "color",
+    "icon/checkedIcon (Lumber 1rem box)",
+    "disableRipple"
+   ]
+  },
+  {
+   "name": "Radio / RadioGroup / RadioCard",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Radio + RadioGroup + FormControlLabel",
+   "expose": [
+    "options",
+    "value",
+    "orientation",
+    "appearance: default|card",
+    "label",
+    "disabled"
+   ],
+   "lock": [
+    "size",
+    "color",
+    "icon/checkedIcon",
+    "disableRipple"
+   ]
+  },
+  {
+   "name": "Toggle",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Switch",
+   "expose": [
+    "label",
+    "description",
+    "checked",
+    "size: sm|md",
+    "labelPosition",
+    "disabled"
+   ],
+   "lock": [
+    "color",
+    "size (mapped)",
+    "disableRipple"
+   ]
+  },
+  {
+   "name": "Lozenge",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Chip (non-interactive)",
+   "expose": [
+    "appearance: neutral|information|success|warning|danger|discovery",
+    "size: small|medium",
+    "dot",
+    "children"
+   ],
+   "lock": [
+    "variant",
+    "color",
+    "onClick",
+    "onDelete",
+    "clickable"
+   ]
+  },
+  {
+   "name": "Badge (count)",
+   "level": "atom",
+   "route": "custom",
+   "mui": "(Badge only for anchored dot on icons)",
+   "expose": [
+    "appearance",
+    "children (number)",
+    "max",
+    "label"
+   ],
+   "lock": []
+  },
+  {
+   "name": "Avatar / AvatarGroup",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Avatar, AvatarGroup",
+   "expose": [
+    "name (initials + hashed tint)",
+    "src",
+    "size: sm|md|lg"
+   ],
+   "lock": [
+    "variant",
+    "sx"
+   ]
+  },
+  {
+   "name": "Link",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Link",
+   "expose": [
+    "href",
+    "newWindow",
+    "onClick",
+    "children"
+   ],
+   "lock": [
+    "underline",
+    "color",
+    "variant"
+   ]
+  },
+  {
+   "name": "Spinner",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "CircularProgress",
+   "expose": [
+    "size",
+    "label"
+   ],
+   "lock": [
+    "color",
+    "thickness",
+    "variant"
+   ]
+  },
+  {
+   "name": "Skeleton",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Skeleton",
+   "expose": [
+    "shape: text|rect|circle",
+    "width",
+    "height"
+   ],
+   "lock": [
+    "animation",
+    "variant (mapped)"
+   ]
+  },
+  {
+   "name": "Tooltip",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "Tooltip",
+   "expose": [
+    "content",
+    "placement",
+    "children"
+   ],
+   "lock": [
+    "arrow (on)",
+    "enterDelay",
+    "slotProps"
+   ]
+  },
+  {
+   "name": "ProgressBar",
+   "level": "atom",
+   "route": "wrap",
+   "mui": "LinearProgress",
+   "expose": [
+    "value",
+    "indeterminate",
+    "label",
+    "showValue"
+   ],
+   "lock": [
+    "color",
+    "variant (mapped)"
+   ]
+  },
+  {
+   "name": "Field (label/helper/error/info)",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "FormControl + FormLabel + FormHelperText",
+   "expose": [
+    "label",
+    "required",
+    "hint",
+    "helperText",
+    "error",
+    "warning",
+    "info",
+    "count"
+   ],
+   "lock": [
+    "variant",
+    "margin"
+   ]
+  },
+  {
+   "name": "TextField / TextArea / SearchField",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "OutlinedInput inside Field (not MUI TextField, to own the label layout)",
+   "expose": [
+    "size: sm|md|lg",
+    "leadingIcon",
+    "prefix",
+    "suffix",
+    "clearable",
+    "format: text|number|currency|percent",
+    "multiline",
+    "readOnlyDisplay",
+    "showCount",
+    "isSearch",
+    "value/onChange",
+    "disabled"
+   ],
+   "lock": [
+    "variant",
+    "notched",
+    "label (Lumber Field renders it)",
+    "sx"
+   ]
+  },
+  {
+   "name": "Select / MultiSelect / Combobox",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Autocomplete (searchable, multi, chips) with Popper",
+   "expose": [
+    "options",
+    "value",
+    "isMulti",
+    "searchable",
+    "placeholder",
+    "size",
+    "groupBy",
+    "renderOption (restricted: meta + icon)",
+    "disabled"
+   ],
+   "lock": [
+    "PopperComponent",
+    "ListboxProps",
+    "sx",
+    "freeSolo"
+   ]
+  },
+  {
+   "name": "DatePicker / DateRangePicker / TimePicker",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "@mui/x-date-pickers DatePicker, DateRangePicker (Pro) or two linked calendars, TimePicker",
+   "expose": [
+    "value",
+    "onChange",
+    "min",
+    "max",
+    "isDisabled",
+    "weekday",
+    "holidays",
+    "size"
+   ],
+   "lock": [
+    "slots",
+    "views",
+    "dayjs adapter (Lumber format rules)"
+   ],
+   "note": "DateRangePicker is MUI X Pro (v9). Without a licence, compose two community DateCalendars, as the time-off prototype already does."
+  },
+  {
+   "name": "FileUpload / Dropzone",
+   "level": "molecule",
+   "route": "custom",
+   "mui": "(ButtonBase)",
+   "expose": [
+    "accept",
+    "maxSize",
+    "multiple",
+    "files",
+    "onFiles",
+    "onRemove"
+   ],
+   "lock": []
+  },
+  {
+   "name": "FilterChip / FilterChipGroup",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Chip (clickable + deletable)",
+   "expose": [
+    "label",
+    "value",
+    "count",
+    "onClick",
+    "onClear",
+    "expanded"
+   ],
+   "lock": [
+    "variant",
+    "color",
+    "size",
+    "deleteIcon"
+   ]
+  },
+  {
+   "name": "Tag / TagGroup",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Chip",
+   "expose": [
+    "label",
+    "text",
+    "appearance",
+    "onRemove",
+    "singleLine"
+   ],
+   "lock": [
+    "variant",
+    "color"
+   ]
+  },
+  {
+   "name": "SplitButton",
+   "level": "molecule",
+   "route": "compose",
+   "mui": "ButtonGroup + Button + Menu",
+   "expose": [
+    "label",
+    "onClick",
+    "items",
+    "appearance",
+    "size",
+    "fullWidth",
+    "disabled"
+   ],
+   "lock": [
+    "variant",
+    "orientation"
+   ]
+  },
+  {
+   "name": "SegmentedControl / ButtonGroup",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "ToggleButtonGroup",
+   "expose": [
+    "items",
+    "value",
+    "appearance: neutral|bordered|dark",
+    "size"
+   ],
+   "lock": [
+    "color",
+    "exclusive (true)",
+    "orientation"
+   ]
+  },
+  {
+   "name": "Tabs",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Tabs + Tab",
+   "expose": [
+    "items (label, count, countAppearance, disabled)",
+    "value",
+    "size: medium|large",
+    "trailing slot"
+   ],
+   "lock": [
+    "variant",
+    "indicatorColor",
+    "textColor",
+    "scrollButtons"
+   ]
+  },
+  {
+   "name": "Breadcrumbs",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Breadcrumbs",
+   "expose": [
+    "items"
+   ],
+   "lock": [
+    "separator",
+    "maxItems"
+   ]
+  },
+  {
+   "name": "Pagination",
+   "level": "molecule",
+   "route": "compose",
+   "mui": "Pagination (+ Select for page size)",
+   "expose": [
+    "page",
+    "pageSize",
+    "total",
+    "onPageChange",
+    "pageSizeOptions",
+    "onPageSizeChange",
+    "align: between|center"
+   ],
+   "lock": [
+    "shape",
+    "variant",
+    "color"
+   ]
+  },
+  {
+   "name": "Stepper / ProgressTracker",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Stepper + Step + StepLabel + StepConnector",
+   "expose": [
+    "steps (label, sublabel, state: done|current|idle|warning)",
+    "current",
+    "onStepClick",
+    "stretch"
+   ],
+   "lock": [
+    "alternativeLabel",
+    "orientation",
+    "connector"
+   ]
+  },
+  {
+   "name": "SectionMessage / InlineMessage / Banner",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Alert (+ AlertTitle)",
+   "expose": [
+    "appearance",
+    "title",
+    "children",
+    "actions",
+    "onDismiss"
+   ],
+   "lock": [
+    "variant",
+    "severity (mapped)",
+    "icon (featured ring icon)"
+   ]
+  },
+  {
+   "name": "Toast",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Snackbar + Alert, stacked by a Lumber provider (useToast)",
+   "expose": [
+    "appearance: success|error|warning|information|loading",
+    "title",
+    "description",
+    "action",
+    "duration"
+   ],
+   "lock": [
+    "anchorOrigin (top-right)",
+    "TransitionComponent"
+   ]
+  },
+  {
+   "name": "EmptyState",
+   "level": "molecule",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "title",
+    "description",
+    "action",
+    "icon",
+    "appearance: plain|boxed",
+    "align"
+   ],
+   "lock": []
+  },
+  {
+   "name": "MetricCard / MetricCardGroup",
+   "level": "molecule",
+   "route": "custom",
+   "mui": "(Card for the surface)",
+   "expose": [
+    "label",
+    "value",
+    "note",
+    "info",
+    "chips",
+    "appearance: default|dark|health",
+    "selected",
+    "onClick",
+    "isLoading"
+   ],
+   "lock": []
+  },
+  {
+   "name": "DetailList",
+   "level": "molecule",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "rows (label, value, numeric)"
+   ],
+   "lock": []
+  },
+  {
+   "name": "DropdownMenu / Popover",
+   "level": "molecule",
+   "route": "wrap",
+   "mui": "Menu + MenuItem / Popover",
+   "expose": [
+    "trigger",
+    "items (label, icon, destructive, disabled, divider)",
+    "align"
+   ],
+   "lock": [
+    "anchorOrigin",
+    "transformOrigin",
+    "MenuListProps"
+   ]
+  },
+  {
+   "name": "AvatarItem",
+   "level": "molecule",
+   "route": "custom",
+   "mui": "(ListItem)",
+   "expose": [
+    "name",
+    "meta",
+    "avatar",
+    "onClick",
+    "after"
+   ],
+   "lock": []
+  },
+  {
+   "name": "TopNavigation",
+   "level": "organism",
+   "route": "compose",
+   "mui": "AppBar + Toolbar + Menu",
+   "expose": [
+    "logo",
+    "items (children for flyouts)",
+    "activeId",
+    "onNavigate",
+    "actions",
+    "collapseBelow"
+   ],
+   "lock": [
+    "position",
+    "color",
+    "elevation"
+   ]
+  },
+  {
+   "name": "SideNavigation",
+   "level": "organism",
+   "route": "compose",
+   "mui": "List + ListItemButton + Collapse",
+   "expose": [
+    "sections",
+    "value",
+    "onChange",
+    "searchable",
+    "appearance: settings|reports",
+    "collapsibleGroups"
+   ],
+   "lock": [
+    "dense",
+    "disablePadding"
+   ]
+  },
+  {
+   "name": "SubNavigation / RunBar",
+   "level": "organism",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "start",
+    "center",
+    "end"
+   ],
+   "lock": []
+  },
+  {
+   "name": "PageHeader",
+   "level": "organism",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "title",
+    "description",
+    "breadcrumb",
+    "status",
+    "actions",
+    "tabs",
+    "size: medium|large",
+    "divider"
+   ],
+   "lock": []
+  },
+  {
+   "name": "FilterBar / TableToolbar / BulkActionBar",
+   "level": "organism",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "filters",
+    "search",
+    "actions",
+    "selectionCount",
+    "bulkActions",
+    "onClear"
+   ],
+   "lock": []
+  },
+  {
+   "name": "DataTable",
+   "level": "organism",
+   "route": "decision: wrap DataGridPremium (licence) or custom on MUI Table",
+   "mui": "@mui/x-data-grid-premium (v9) or @mui/material Table",
+   "expose": [
+    "columns (key, header, align, pin, sortable, width, render)",
+    "rows",
+    "rowKey",
+    "selectable",
+    "onRowClick",
+    "sort",
+    "groupBy",
+    "expandable",
+    "renderDetail",
+    "showTotals",
+    "density: compact|default|comfortable",
+    "isLoading",
+    "emptyState",
+    "pagination",
+    "columnMenu"
+   ],
+   "lock": [
+    "styling of rows, headers and pins"
+   ],
+   "note": "Payroll registers need pinned columns, a sticky totals footer, grouping and expandable rows. MUI DataGrid does this in Pro/Premium (licence). Otherwise a custom table on MUI Table is what v1 already did. Decide with the user."
+  },
+  {
+   "name": "Modal",
+   "level": "organism",
+   "route": "wrap",
+   "mui": "Dialog + DialogTitle + DialogContent + DialogActions",
+   "expose": [
+    "open",
+    "onClose",
+    "title",
+    "description",
+    "size: sm|md|lg|xl",
+    "icon",
+    "tone",
+    "footer",
+    "dismissible"
+   ],
+   "lock": [
+    "fullScreen (auto on phones)",
+    "scroll",
+    "TransitionComponent",
+    "PaperProps"
+   ]
+  },
+  {
+   "name": "SidePanel / Drawer",
+   "level": "organism",
+   "route": "wrap",
+   "mui": "Drawer (anchor=right, temporary)",
+   "expose": [
+    "open",
+    "onClose",
+    "title",
+    "subtitle",
+    "size: sm|md|lg|full",
+    "tabs",
+    "footer",
+    "bodyBackground",
+    "recordNav (prev/next)"
+   ],
+   "lock": [
+    "anchor",
+    "variant",
+    "ModalProps",
+    "PaperProps"
+   ]
+  },
+  {
+   "name": "Accordion",
+   "level": "organism",
+   "route": "wrap",
+   "mui": "Accordion + AccordionSummary + AccordionDetails",
+   "expose": [
+    "items",
+    "type: single|multiple",
+    "appearance: list|cards|status",
+    "defaultOpen"
+   ],
+   "lock": [
+    "disableGutters",
+    "square",
+    "expandIcon"
+   ]
+  },
+  {
+   "name": "Timeline",
+   "level": "organism",
+   "route": "custom",
+   "mui": "(@mui/lab Timeline is an option)",
+   "expose": [
+    "entries (title, meta, content, tone, current)"
+   ],
+   "lock": []
+  },
+  {
+   "name": "Calendar (month view)",
+   "level": "organism",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "month",
+    "events",
+    "onDayClick",
+    "holidays"
+   ],
+   "lock": []
+  },
+  {
+   "name": "EmployeePicker",
+   "level": "organism",
+   "route": "compose",
+   "mui": "Dialog + Tabs + DataTable + FilterChipGroup",
+   "expose": [
+    "open",
+    "employees",
+    "value",
+    "onChange",
+    "filters",
+    "columns"
+   ],
+   "lock": []
+  },
+  {
+   "name": "Wizard (steps + footer)",
+   "level": "organism",
+   "route": "compose",
+   "mui": "Stepper + Buttons",
+   "expose": [
+    "steps",
+    "current",
+    "onNext",
+    "onPrev",
+    "canProceed",
+    "furthestReached"
+   ],
+   "lock": []
+  },
+  {
+   "name": "FormSection / Form",
+   "level": "organism",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "title",
+    "description",
+    "layout: stacked|side",
+    "divided",
+    "children"
+   ],
+   "lock": []
+  },
+  {
+   "name": "Card",
+   "level": "organism",
+   "route": "wrap",
+   "mui": "Card + CardHeader + CardContent",
+   "expose": [
+    "title",
+    "subtitle",
+    "actions",
+    "padding",
+    "interactive",
+    "headerAppearance"
+   ],
+   "lock": [
+    "variant",
+    "raised",
+    "elevation"
+   ]
+  },
+  {
+   "name": "CheckboxTile",
+   "level": "organism",
+   "route": "compose",
+   "mui": "Checkbox + ButtonBase",
+   "expose": [
+    "options",
+    "value",
+    "onChange",
+    "columns"
+   ],
+   "lock": []
+  },
+  {
+   "name": "CheckPreview",
+   "level": "organism",
+   "route": "custom",
+   "mui": "\u2014",
+   "expose": [
+    "check data"
+   ],
+   "lock": []
+  },
+  {
+   "name": "Templates: AppShell, ListPage, SettingsPage, ReportPage, RunPage, WizardPage, Dashboard",
+   "level": "template",
+   "route": "custom",
+   "mui": "(Box layout)",
+   "expose": [
+    "topNavigation",
+    "subNavigation",
+    "sideNavigation",
+    "header",
+    "filters",
+    "children"
+   ],
+   "lock": [
+    "padding, widths and backgrounds per template"
+   ]
+  }
+ ],
+ "licensing": {
+  "source": "mui-x 9.18.1 docs (docs/data/*): plan badges per feature",
+  "community": [
+   "DataGrid: sorting, filtering, quick filter, pagination, selection, editing, column visibility, row and column spanning, server-side data",
+   "DatePicker, DateCalendar, TimePicker, DateTimePicker"
+  ],
+  "pro": [
+   "DataGrid: column pinning, master-detail (expandable) rows, tree data, header filters, drag reordering, multi-sort",
+   "DateRangePicker"
+  ],
+  "premium": [
+   "DataGrid: row grouping, aggregation (totals rows), Excel export, cell selection, clipboard, pivoting"
+  ],
+  "lumberNeeds": {
+   "pinnedColumns": "pro",
+   "expandableRows": "pro",
+   "groupRows": "premium",
+   "totalsRow": "premium (aggregation) or custom pinned bottom row (pro: row pinning)",
+   "excelExport": "premium",
+   "dateRange": "pro, or compose two community DateCalendars"
+  },
+  "decision": "Option A: license MUI X Premium and wrap DataGridPremium as DataTable. Option B: keep a custom DataTable on MUI Table (v1 already supports pin, totals, grouping, expandable rows) and use community DataGrid nowhere. Option C: community DataGrid for simple lists plus a custom register table. Needs the user's call (licence cost vs maintenance)."
+ }
+}

@@ -71,7 +71,7 @@ for (const [f, src] of Object.entries(files)) {
   }
 }
 fs.writeFileSync(`${gen}/api.json`, JSON.stringify(api));
-fs.copyFileSync('../refs/mui-map.json', `${gen}/mui-map.json`);
+fs.copyFileSync('apps/docs/data/mui-map.json', `${gen}/mui-map.json`);
 console.log('api interfaces', Object.keys(api).length);
 
 // 4. bundle
