@@ -2,7 +2,7 @@
 
 The single source for Lumber product UI: React components on MUI 9 and MUI X 9 Premium, the Lumber theme and design tokens.
 
-- **Docs:** the Vercel production URL, for Lumberfi staff only. Every component has states, configurations, a playground, usage rules, its API and frozen specs.
+- **Docs:** https://design-system-one-wine.vercel.app (Vercel; every PR also gets a preview URL). Every component has states, configurations, a playground, usage rules, its API and frozen specs.
 - **Packages:** `@lumberfi/ui` (components plus theme), `@lumberfi/theme` and `@lumberfi/tokens`, all on GitHub Packages. Install steps are on the docs' Get started page.
 
 ```bash

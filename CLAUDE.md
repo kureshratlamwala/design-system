@@ -1,7 +1,7 @@
 # Lumber Design System v2
 
 React components for Lumber's product UI, built on MUI 9 and MUI X 9 Premium. The repo holds:
-- the docs site (Vercel, Lumberfi staff only);
+- the docs site: https://design-system-one-wine.vercel.app (Vercel);
 - the packages `@lumberfi/tokens`, `@lumberfi/theme` and `@lumberfi/ui` (GitHub Packages).
 
 ## Layout
