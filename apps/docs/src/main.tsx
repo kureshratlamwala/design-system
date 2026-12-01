@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as UI from '../../../packages/ui/src';
 import { CATALOG, LEVELS } from './catalog';
@@ -40,6 +40,13 @@ function SideNav({ route, onNavigate }: { route: string; onNavigate: () => void 
 
 function Shell() {
   const route = useHash(); const [menu, setMenu] = useState(false);
+  // Desktop: the navigation can be hidden so the page uses the full width. Remembered per browser; Ctrl/Cmd + \ toggles it.
+  const [navHidden, setNavHidden] = useState(() => { try { return localStorage.getItem('lds-docs-nav') === 'hidden'; } catch { return false; } });
+  const toggleNav = () => setNavHidden(h => { const n = !h; try { localStorage.setItem('lds-docs-nav', n ? 'hidden' : 'shown'); } catch { /* private mode */ } return n; });
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key === '\\') { e.preventDefault(); toggleNav(); } };
+    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key);
+  }, []);
   if (route === 'fixtures') return <Fixtures />;
   let page: React.ReactNode;
   if (route === 'home') page = <Home />;
@@ -55,12 +62,15 @@ function Shell() {
     <div className="ds-app">
       <header className="ds-head">
         <button type="button" className="ds-head__menu" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(m => !m)}><UI.Icon name="menu" size={20} /></button>
+        <button type="button" className="ds-head__collapse" aria-controls="ds-nav" aria-expanded={!navHidden} onClick={toggleNav}
+          title={`${navHidden ? 'Show' : 'Hide'} navigation (Ctrl + \\)`} aria-label={navHidden ? 'Show navigation' : 'Hide navigation'}>
+          <UI.Icon name={navHidden ? 'chevron-right-double' : 'chevron-left-double'} size={20} /></button>
         <a href="/" className="ds-head__brand">{__LOGO__ ? <img src={__LOGO__} alt="Lumber" /> : <strong>Lumber</strong>}<span className="ds-head__rule" /><span>Design system v2</span></a>
         <span className="ds-head__spacer" />
         <span className="ds-small" style={{ color: '#fff', opacity: .8 }}>v{__LDS_VERSION__} · MUI 9 · MUI X 9 Premium</span>
       </header>
-      <div className="ds-body">
-        <aside className={'ds-side' + (menu ? ' is-open' : '')}><SideNav route={route} onNavigate={() => setMenu(false)} /></aside>
+      <div className={'ds-body' + (navHidden ? ' is-nav-hidden' : '')}>
+        <aside id="ds-nav" className={'ds-side' + (menu ? ' is-open' : '')} aria-label="Documentation" {...({ inert: navHidden && !menu ? '' : undefined } as object)}><SideNav route={route} onNavigate={() => setMenu(false)} /></aside>
         <main className="ds-main" id="main"><div className={'ds-page' + (route.startsWith('c-') ? ' ds-page--wide' : '')} key={route.split('--')[0]}>{page}</div></main>
       </div>
     </div>

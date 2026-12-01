@@ -1,6 +1,6 @@
 .env.local
 .env*.local
-node_modules/
+node_modules
 dist/
 scripts/.tokens.mjs
 apps/docs/src/generated/

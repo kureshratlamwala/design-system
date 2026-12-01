@@ -11,6 +11,10 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .ds-app{height:100%;display:flex;flex-direction:column}
 .ds-head{flex:none;display:flex;align-items:center;gap:var(--lds-space-300);height:4rem;padding:0 var(--lds-space-300);background:var(--lds-color-background-topbar);color:var(--lds-color-text-inverse);z-index:30}
 .ds-head__menu{display:none;border:0;background:none;color:inherit;padding:0.5rem;border-radius:0.375rem;cursor:pointer}
+/* Desktop: hide or show the navigation (Ctrl/Cmd + \). Phones keep the slide-in menu instead. */
+.ds-head__collapse{display:inline-flex;margin-left:calc(var(--lds-space-150) * -1);border:0;background:none;color:inherit;padding:0.5rem;border-radius:0.375rem;cursor:pointer;transition:background var(--lds-motion-duration-fast)}
+.ds-head__collapse:hover{background:var(--lds-color-interaction-inverse-hovered)}
+.ds-head__collapse:focus-visible{outline:0.125rem solid var(--lds-color-text-inverse);outline-offset:-0.125rem}
 .ds-head__brand{display:flex;align-items:center;gap:0.75rem;color:inherit;text-decoration:none;font:var(--lds-font-heading-small);white-space:nowrap}
 .ds-head__brand img{height:1.75rem;width:auto;display:block}
 .ds-head__rule{width:1px;height:1.375rem;background:rgba(255,255,255,.35)}
@@ -28,6 +32,8 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .ds-body{flex:1;min-height:0;display:flex}
 .ds-side{width:17rem;flex:none;border-right:1px solid var(--lds-color-border);overflow-y:auto;background:var(--lds-elevation-surface)}
 .ds-main{flex:1;min-width:0;overflow-y:auto;scroll-behavior:smooth}
+.ds-side{transition:width var(--lds-motion-duration-slow) var(--lds-motion-easing-standard)}
+.ds-body.is-nav-hidden>.ds-side{width:0;border-right:0;overflow:hidden}
 .ds-page{padding:var(--lds-space-500) var(--lds-space-600) var(--lds-space-1000);max-width:75rem}
 .ds-page--wide{max-width:90rem}
 .ds-err{padding:var(--lds-space-200) var(--lds-space-600) 0}
@@ -204,6 +210,9 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
   .ds-head{padding:0 var(--lds-space-150);gap:var(--lds-space-150)}.ds-head__mode span:last-child{display:none}.ds-head__search{min-width:0}.ds-head__search span,.ds-head__search kbd,.ds-head__rule,.ds-head__brand>span{display:none}
   .ds-side{position:fixed;top:4rem;bottom:0;left:0;z-index:40;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--lds-elevation-shadow-overlay)}
   .ds-side.is-open{transform:none}
+  .ds-head__collapse{display:none}
+  .ds-head__menu{display:inline-flex}
+  .ds-body.is-nav-hidden>.ds-side{width:18rem;overflow-y:auto;border-right:1px solid var(--lds-color-border)}
   .ds-page{padding:var(--lds-space-300) var(--lds-space-200) var(--lds-space-800)}.ds-tabs-sticky{margin:0 calc(var(--lds-space-200) * -1);padding:0 var(--lds-space-200)}.ds-err{padding:var(--lds-space-150) var(--lds-space-200) 0}
   .ds-grid--2,.ds-grid--3,.ds-grid--4,.ds-dodont,.ds-appearance{grid-template-columns:1fr}.ds-typespec,.ds-phase{grid-template-columns:1fr;gap:0.5rem}.ds-change{grid-template-columns:1fr}.ds-change__acts{justify-content:flex-start}
   .ds-example__stage{padding:var(--lds-space-300) var(--lds-space-200)}
